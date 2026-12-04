@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "name": "日本語",
+    "short": "ja",
+    "locale": "ja_JP",
+    "title": "JavaScriptのスタックトレースを解析するパーサー | stacktern",
+    "description": "Node、Chrome、Firefox、Safari、Deno、Bunのerror.stackを型付きフレームに変換。asyncやevalのフレーム、ソースマップに対応し、依存関係はゼロです。",
+    "ogAlt": "stacktern のロゴ。積み重なった線の上を飛ぶアジサシと、あらゆるランタイムのJavaScriptスタックトレースを解析、の文字"
+  },
+  "ui": {
+    "skip": "本文へスキップ",
+    "mainNav": "メイン",
+    "language": "言語",
+    "theme": "ライトテーマとダークテーマを切り替える",
+    "menu": "メニュー",
+    "frames": "フレーム",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "anonymous": "(anonymous)"
+  },
+  "nav": {
+    "playground": "プレイグラウンド",
+    "features": "特長",
+    "bench": "ベンチマーク",
+    "faq": "FAQ",
+    "docs": "ドキュメント"
+  },
+  "hero": {
+    "eyebrow": "v0.1.0 を公開、依存関係はゼロ",
+    "title": "あらゆるJavaScriptスタックトレースを、<span class=\"grad\">どのランタイムでも解析。</span>",
+    "lead": "stacktern は V8、SpiderMonkey、JavaScriptCore の error.stack のテキストを、整った型付きフレームに変換します。async、eval、ネイティブ、WebAssembly のフレームにも対応。元の形式に出力し直すことも、ソースマップを適用することもでき、サイズはわずか 4.6 kB です。",
+    "cta1": "プレイグラウンドを開く",
+    "cta2": "ドキュメントを読む",
+    "fact1": "依存関係ゼロ",
+    "fact2": "従来のパーサーより高速",
+    "fact3": "V8 の CallSite データで検証済み",
+    "windowTabs": "サンプルのスタック"
+  },
+  "engines": {
+    "label": "主要なエンジンすべてのスタックを読み取り"
+  },
+  "pg": {
+    "eyebrow": "プレイグラウンド",
+    "title": "スタックを貼り付けて、フレームを取得。",
+    "lead": "どのエンジンのサンプルでも選べるほか、自分のトレースを貼り付けたり、このブラウザーで取得したりできます。npm からインストールするコードと同じものがページ上で動きます。",
+    "sample": "サンプル",
+    "parseAs": "解析形式",
+    "auto": "自動",
+    "capture": "このブラウザーから取得",
+    "clear": "クリア",
+    "input": "スタックトレース",
+    "lines": "行",
+    "placeholder": "ここに error.stack を貼り付け",
+    "output": "出力",
+    "tabFrames": "フレーム",
+    "tabFormat": "再出力",
+    "printAs": "出力形式",
+    "colFn": "関数",
+    "colLoc": "ファイル",
+    "colLine": "行",
+    "colCol": "列",
+    "colFlags": "フラグ",
+    "evalFrom": "eval の呼び出し元",
+    "emptyTitle": "フレームはまだありません",
+    "emptyText": "スタックトレースを貼り付けるかサンプルを選ぶと、ここにフレームが表示されます。",
+    "note": "すべてブラウザー内でローカルに実行されます。貼り付けた内容がこのページの外に送られることはありません。",
+    "captured": "取得済み",
+    "handwritten": "手書き"
+  },
+  "ft": {
+    "eyebrow": "特長",
+    "title": "実際に出会うスタックのために作りました",
+    "lead": "現実のスタックは雑多です。async の継ぎ目、eval のコード、組み込み関数、Windows のパス、バンドラーの URL。stacktern はそのすべてを読み取り、各フレームが何なのかを教えてくれます。",
+    "f1": {
+      "title": "どのエンジンでも、同じフレーム形式",
+      "text": "Node、Chrome、Deno、Edge の V8、Firefox の SpiderMonkey、Safari と Bun の JavaScriptCore に対応。形式はテキストから自動判別するので、Safari のトレースも Node サーバー上でそのまま解析できます。"
+    },
+    "f2": {
+      "title": "eval の生成元も保持",
+      "text": "eval や new Function から生まれたコードは、どこで作られたかの経路をすべて保持します。eval の中の eval でも同様です。"
+    },
+    "f3": {
+      "title": "複雑なパスもそのまま解析",
+      "text": "パス中の空白や括弧、ポート番号、クエリ文字列、webpack、blob、data、node: の URL、WebAssembly のオフセットに対応します。",
+      "examples": "正しく解析できる位置情報"
+    },
+    "f4": {
+      "title": "どの形式でも、元のテキストに戻せる",
+      "text": "format はフレームを V8、SpiderMonkey、JavaScriptCore のスタックテキストに戻します。試してみましょう:"
+    },
+    "f5": {
+      "title": "ソースマップを標準搭載",
+      "text": "mapFrames は任意のリゾルバーを受け取れ、createSourceMapResolver は sections を持つインデックスマップを含む v3 マップを読み込めます。追加パッケージは不要です。"
+    },
+    "f6": {
+      "title": "小さくて、型付き",
+      "text": "依存関係なし。ESM と CommonJS の両方のビルドに加え、手書きの TypeScript 型定義を同梱しています。",
+      "everything": "すべて込み"
+    }
+  },
+  "qs": {
+    "eyebrow": "クイックスタート",
+    "title": "テキストからフレームまで、たった3行",
+    "lead": "Error か文字列を渡すだけ。どのエンジンでも同じフィールドを持つプレーンなオブジェクトの配列が返ります。",
+    "p1": "稼働中のエラーだけでなく、ログやクラッシュレポートのスタックにも使えます",
+    "p2": "解釈できない行はスキップされ、例外は投げません",
+    "p3": "各フレームは表示用に元の行を保持します",
+    "examples": "コード例"
+  },
+  "bn": {
+    "eyebrow": "ベンチマーク",
+    "title": "速く、しかもより正確",
+    "lead": "実際のスタックと文書化されたスタック計 71 件の同一コーパスで、error-stack-parser と stacktrace-parser を並べてインストールして測定しました。",
+    "stat1": "Node のスタックで error-stack-parser より高速",
+    "stat2": "共通コーパスでのフィールド精度",
+    "stat3": "ソースマップの検索が node:module より高速",
+    "speedTitle": "解析速度",
+    "speedNote": "1秒あたりの処理数で、大きいほど高速です。Node 24.16.0、Windows 10、Ryzen 7 7800X3D での 7 回実行の中央値。",
+    "accTitle": "精度",
+    "accNote": "44 件のスタック、200 フレームのうち、期待されるフレームと一致したフィールドの割合です。",
+    "mapTitle": "ソースマップの検索",
+    "compareTitle": "他との比較",
+    "compareNote": "各パッケージを同じ入力で実行して確認しました。リポジトリの bench/accuracy.mjs を参照してください。",
+    "feature": "機能",
+    "w1": "Node のスタック 1 件",
+    "w2": "V8 コーパス、35 件",
+    "w3": "Firefox と Safari、7 件",
+    "w4": "コーパス全体、71 件",
+    "r1": "V8、SpiderMonkey、JavaScriptCore の各形式",
+    "r2": "async、native、eval、new フレームのフラグ",
+    "r3": "Promise.all などの組み込みフレームを保持",
+    "r4": "括弧を含むパス",
+    "r5": "位置情報つきの WebAssembly フレーム",
+    "r6": "eval の生成元の連鎖",
+    "r7": "スタックの再出力",
+    "r8": "ソースマップリゾルバー",
+    "r9": "TypeScript 型定義",
+    "r10": "実行時の依存関係",
+    "partial": "一部対応"
+  },
+  "sp": {
+    "eyebrow": "サイズと対応環境",
+    "title": "どこにでも載せられる小ささ",
+    "sizeTitle": "バンドルサイズ",
+    "sizeText": "Bun で minify し、zlib で圧縮しています。parse と parseFrame だけをインポートすれば、残りはバンドラーが取り除きます。",
+    "everything": "すべて",
+    "parseOnly": "parse と parseFrame のみ",
+    "compatTitle": "ランタイム",
+    "node": "CI で Linux を、24 では Windows と macOS もテストしています。",
+    "bun": "Bun でもテストスイート全体が通ります。",
+    "deno": "CI でテスト済みです。",
+    "browsersName": "ブラウザー",
+    "browsers": "ES2019 対応のブラウザーならどれでも動作します。Chrome 73、Firefox 67、Safari 12.1 以降。"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "よくある質問",
+    "lead": "最初によく聞かれることに短くお答えします。詳細は README をご覧ください。",
+    "q1": "Node で動かしながら Safari のスタックを解析できますか?",
+    "a1": "はい。形式はテキストから判別しており、コードが動いているランタイムには依存しません。",
+    "q2": "eval のフレームで fileName が <code>&lt;anonymous&gt;</code> になるのはなぜですか?",
+    "a2": "V8 がそう出力し、CallSite API もそう報告するためです。eval が呼び出された場所は <code>evalOrigin</code> に入っています。",
+    "q3": "error.cause や AggregateError も読み取りますか?",
+    "a3": "いいえ、一度に解析するのは 1 つのスタックだけです。必要なエラーごとに <code>parse</code> を呼び出してください。",
+    "q4": "V8 の CallSite API を直接使わないのはなぜですか?",
+    "a4": "CallSite API は V8 にしかなく、同じプロセスで作られたエラーにしか使えず、スタックが整形される前にフックを登録しておく必要があります。stacktern は、すでに手元にあるテキストをそのまま扱えます。",
+    "q5": "解釈できない行はどうなりますか?",
+    "a5": "スキップされます。メッセージ行、空行、説明文がフレームになることはなく、parse は変わった入力でも例外を投げません。",
+    "q6": "信頼できない入力でも安全ですか?",
+    "a6": "はい。走査は線形時間で、ネストの深さには上限があり、バックトラックで極端に遅くなる正規表現も使っていません。SECURITY.md をご覧ください。"
+  },
+  "cta": {
+    "title": "エラーレポートに、本物のフレームを",
+    "text": "インストールは一瞬。どのエンジンのスタックでも解析でき、クラッシュレポートを読みやすく保てます。"
+  },
+  "footer": {
+    "tagline": "あらゆる JavaScript スタックトレースを、どのランタイムでも解析。",
+    "project": "プロジェクト",
+    "docs": "ドキュメント",
+    "changelog": "変更履歴",
+    "issues": "Issues",
+    "behavior": "動作に関するメモ",
+    "contributing": "コントリビュート",
+    "security": "セキュリティ",
+    "built": "使用技術:",
+    "and": "と",
+    "mit": "MIT ライセンス。作者:"
+  },
+  "nf": {
+    "title": "このフレームには位置情報がありません",
+    "text": "お探しのページはここにはありません。移動したか、リンクが間違っている可能性があります。",
+    "home": "ホームページに戻る"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "name": "Português",
+    "short": "pt",
+    "locale": "pt_BR",
+    "title": "Parser de stack trace JavaScript universal | stacktern",
+    "description": "Transforme error.stack de Node, Chrome, Firefox, Safari, Deno e Bun em frames tipados. Frames async e eval, source maps e zero dependências.",
+    "ogAlt": "Logo do stacktern, uma andorinha-do-mar voando sobre linhas empilhadas, com o texto Analise qualquer stack trace JavaScript, de qualquer runtime"
+  },
+  "ui": {
+    "skip": "Ir para o conteúdo",
+    "mainNav": "Principal",
+    "language": "Idioma",
+    "theme": "Alternar entre tema claro e escuro",
+    "menu": "Menu",
+    "frames": "frames",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "anonymous": "(anonymous)"
+  },
+  "nav": {
+    "playground": "Playground",
+    "features": "Recursos",
+    "bench": "Benchmarks",
+    "faq": "FAQ",
+    "docs": "Docs"
+  },
+  "hero": {
+    "eyebrow": "A v0.1.0 chegou, com zero dependências",
+    "title": "Analise qualquer stack trace JavaScript, <span class=\"grad\">de qualquer runtime.</span>",
+    "lead": "O stacktern converte o texto de error.stack do V8, SpiderMonkey e JavaScriptCore em frames limpos e tipados. Inclui frames async, eval, nativos e WebAssembly. Imprima de volta ou aplique source maps, tudo em 4.6 kB.",
+    "cta1": "Abrir o playground",
+    "cta2": "Ler a documentação",
+    "fact1": "Zero dependências",
+    "fact2": "Mais rápido que os parsers de sempre",
+    "fact3": "Validado com dados do CallSite do V8",
+    "windowTabs": "Stacks de exemplo"
+  },
+  "engines": {
+    "label": "Lê stacks de todos os principais engines"
+  },
+  "pg": {
+    "eyebrow": "Playground",
+    "title": "Cole uma stack. Receba os frames.",
+    "lead": "Escolha um exemplo de qualquer engine, cole seu próprio trace ou capture um neste navegador. A página roda o mesmo código que você instala pelo npm.",
+    "sample": "Exemplo",
+    "parseAs": "Interpretar como",
+    "auto": "Automático",
+    "capture": "Capturar deste navegador",
+    "clear": "Limpar",
+    "input": "Stack trace",
+    "lines": "linhas",
+    "placeholder": "Cole o error.stack aqui",
+    "output": "Saída",
+    "tabFrames": "Frames",
+    "tabFormat": "Imprimir de volta",
+    "printAs": "Imprimir como",
+    "colFn": "Função",
+    "colLoc": "Arquivo",
+    "colLine": "Linha",
+    "colCol": "Col",
+    "colFlags": "Flags",
+    "evalFrom": "eval de",
+    "emptyTitle": "Nenhum frame ainda",
+    "emptyText": "Cole um stack trace ou escolha um exemplo para ver os frames aqui.",
+    "note": "Tudo roda localmente no seu navegador. Nada do que você colar sai desta página.",
+    "captured": "capturado",
+    "handwritten": "escrito à mão"
+  },
+  "ft": {
+    "eyebrow": "Recursos",
+    "title": "Feito para as stacks que você realmente recebe",
+    "lead": "Stacks reais são bagunçadas: saltos async, código eval, builtins, caminhos do Windows e URLs de bundlers. O stacktern lê tudo isso e diz o que é cada frame.",
+    "f1": {
+      "title": "Todos os engines, um só formato de frame",
+      "text": "V8 no Node, Chrome, Deno e Edge, SpiderMonkey no Firefox, JavaScriptCore no Safari e no Bun. O formato é detectado pelo texto, então um trace do Safari é interpretado sem problemas no seu servidor Node."
+    },
+    "f2": {
+      "title": "Origens de eval preservadas",
+      "text": "O código de eval e new Function mantém a cadeia completa de onde foi criado, até mesmo um eval dentro de outro eval."
+    },
+    "f3": {
+      "title": "Caminhos bagunçados não são problema",
+      "text": "Espaços e parênteses em caminhos, portas e query strings, URLs de webpack, blob, data e node:, offsets de WebAssembly.",
+      "examples": "Locais que são interpretados corretamente"
+    },
+    "f4": {
+      "title": "Imprima de volta, em qualquer formato",
+      "text": "format converte os frames de volta em texto de stack para V8, SpiderMonkey ou JavaScriptCore. Experimente:"
+    },
+    "f5": {
+      "title": "Source maps embutidos",
+      "text": "mapFrames aceita qualquer resolver, e createSourceMapResolver lê mapas v3, incluindo index maps com sections. Sem pacote extra."
+    },
+    "f6": {
+      "title": "Pequeno e tipado",
+      "text": "Sem dependências, builds ESM e CommonJS, tipos TypeScript escritos à mão.",
+      "everything": "tudo incluído"
+    }
+  },
+  "qs": {
+    "eyebrow": "Início rápido",
+    "title": "Do texto aos frames em três linhas",
+    "lead": "Passe um Error ou uma string. Você recebe um array de objetos simples com os mesmos campos para todos os engines.",
+    "p1": "Funciona com stacks de logs e relatórios de crash, não só com erros ao vivo",
+    "p2": "Linhas desconhecidas são ignoradas, nunca lançam exceção",
+    "p3": "Cada frame guarda a linha original para exibição",
+    "examples": "Exemplos de código"
+  },
+  "bn": {
+    "eyebrow": "Benchmarks",
+    "title": "Rápido, e certo com mais frequência",
+    "lead": "Medido no mesmo corpus de 71 stacks reais e documentadas, com error-stack-parser e stacktrace-parser instalados lado a lado.",
+    "stat1": "mais rápido que o error-stack-parser em uma stack do Node",
+    "stat2": "de acerto nos campos do corpus compartilhado",
+    "stat3": "mais rápido nas buscas em source maps que o node:module",
+    "speedTitle": "Velocidade de parsing",
+    "speedNote": "Operações por segundo, quanto maior, melhor. Mediana de 7 execuções no Node 24.16.0, Windows 10, Ryzen 7 7800X3D.",
+    "accTitle": "Precisão",
+    "accNote": "Proporção dos campos de frame que coincidem com os frames esperados, em 44 stacks e 200 frames.",
+    "mapTitle": "Buscas em source maps",
+    "compareTitle": "Como se compara",
+    "compareNote": "Verificado rodando cada pacote com as mesmas entradas, veja bench/accuracy.mjs no repositório.",
+    "feature": "Recurso",
+    "w1": "Uma stack do Node",
+    "w2": "Corpus V8, 35 stacks",
+    "w3": "Firefox e Safari, 7 stacks",
+    "w4": "Corpus completo, 71 stacks",
+    "r1": "Formatos V8, SpiderMonkey e JavaScriptCore",
+    "r2": "Flags para frames async, native, eval e new",
+    "r3": "Mantém frames builtin como Promise.all",
+    "r4": "Caminhos com parênteses",
+    "r5": "Frames WebAssembly com posições",
+    "r6": "Cadeia de origem do eval",
+    "r7": "Imprime stacks de volta",
+    "r8": "Resolver de source maps",
+    "r9": "Tipos TypeScript",
+    "r10": "Dependências de runtime",
+    "partial": "parcial"
+  },
+  "sp": {
+    "eyebrow": "Tamanho e suporte",
+    "title": "Pequeno o bastante para rodar em qualquer lugar",
+    "sizeTitle": "Tamanho do bundle",
+    "sizeText": "Minificado com Bun, comprimido com zlib. Importe só parse e parseFrame e seu bundler descarta o resto.",
+    "everything": "Tudo",
+    "parseOnly": "somente parse e parseFrame",
+    "compatTitle": "Runtimes",
+    "node": "Testado no CI em Linux, e também em Windows e macOS no 24.",
+    "bun": "A suíte de testes completa passa no Bun.",
+    "deno": "Testado no CI.",
+    "browsersName": "Navegadores",
+    "browsers": "Qualquer navegador ES2019: Chrome 73, Firefox 67, Safari 12.1 e posteriores."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Perguntas respondidas",
+    "lead": "Respostas curtas para as primeiras dúvidas. O README tem os detalhes.",
+    "q1": "Posso interpretar uma stack do Safari rodando no Node?",
+    "a1": "Sim. O formato é detectado pelo texto, não pelo runtime em que o código roda.",
+    "q2": "Por que o fileName é <code>&lt;anonymous&gt;</code> nos frames de eval?",
+    "a2": "É o que o V8 imprime e o que a API CallSite dele informa. O lugar onde o eval foi chamado está em <code>evalOrigin</code>.",
+    "q3": "Ele lê error.cause ou AggregateError?",
+    "a3": "Não, ele interpreta uma stack por vez. Chame <code>parse</code> em cada erro que lhe interessa.",
+    "q4": "Por que não usar a API CallSite do V8 diretamente?",
+    "a4": "Ela só existe no V8, só para erros criados no mesmo processo, e só se o hook for instalado antes de a stack ser formatada. O stacktern trabalha com o texto que você já tem.",
+    "q5": "O que acontece com linhas que ele não entende?",
+    "a5": "Elas são ignoradas. A linha da mensagem, linhas em branco e texto solto nunca viram frames, e parse nunca lança exceção com entradas estranhas.",
+    "q6": "É seguro com entrada não confiável?",
+    "a6": "Sim. A varredura é linear, o aninhamento tem limite, e não há expressões regulares com risco de backtracking excessivo. Veja SECURITY.md."
+  },
+  "cta": {
+    "title": "Dê frames de verdade aos seus relatórios de erro",
+    "text": "Instale em um segundo, interprete stacks de qualquer engine e mantenha seus relatórios de crash legíveis."
+  },
+  "footer": {
+    "tagline": "Analise qualquer stack trace JavaScript, de qualquer runtime.",
+    "project": "Projeto",
+    "docs": "Docs",
+    "changelog": "Changelog",
+    "issues": "Issues",
+    "behavior": "Notas de comportamento",
+    "contributing": "Contribuir",
+    "security": "Segurança",
+    "built": "Feito com",
+    "and": "e",
+    "mit": "Licença MIT. Criado por"
+  },
+  "nf": {
+    "title": "Este frame não tem localização",
+    "text": "A página que você procurou não está aqui. Ela pode ter sido movida, ou o link foi digitado errado.",
+    "home": "Voltar para a página inicial"
+  }
+}
