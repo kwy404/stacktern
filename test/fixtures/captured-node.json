@@ -1,0 +1,1589 @@
+{
+  "engine": "Node 24.16.0",
+  "platform": "win32 x64",
+  "source": "captured",
+  "note": "Recorded by scripts/capture-fixtures.mjs. The repository path is replaced by \"C:\\\\Users\\\\Dev User\\\\stacktern\". \"frames\" is the engine's own CallSite data for each stack.",
+  "fixtures": [
+    {
+      "name": "esm/plain",
+      "stack": "Error: plain\n    at thrower (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:10:13)\n    at plain (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:12:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:633:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "frames": [
+        {
+          "functionName": "thrower",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 10,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "plain",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 12,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "ModuleJob.run",
+          "fileName": "node:internal/modules/esm/module_job",
+          "lineNumber": 439,
+          "columnNumber": 25,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "node:internal/modules/esm/loader",
+          "lineNumber": 633,
+          "columnNumber": 26,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "asyncRunEntryPointWithESMLoader",
+          "fileName": "node:internal/modules/run_main",
+          "lineNumber": 101,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/constructor",
+      "stack": "Error: constructor\n    at new Widget (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:17:15)\n    at constructor (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:20:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "Widget",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 17,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": true,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "constructor",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 20,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/anonymousClass",
+      "stack": "Error: anonymous class\n    at new <anonymous> (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:25:15)\n    at anonymousClass (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:23:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 25,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": true,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "anonymousClass",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 23,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/staticMethod",
+      "stack": "Error: static\n    at Store.load (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:32:15)\n    at staticMethod (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:35:11)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "Store.load",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 32,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "staticMethod",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 35,
+          "columnNumber": 11,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/getter",
+      "stack": "Error: getter\n    at get value (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:40:15)\n    at getter (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:43:14)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "get value",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 40,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "getter",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 43,
+          "columnNumber": 14,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/privateMethod",
+      "stack": "Error: private\n    at #open (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:48:15)\n    at Vault.run (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:51:19)\n    at privateMethod (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:54:17)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "#open",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 48,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Vault.run",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 51,
+          "columnNumber": 19,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "privateMethod",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 54,
+          "columnNumber": 17,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/methodAlias",
+      "stack": "Error: alias\n    at Object.real (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:59:15)\n    at methodAlias (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:63:7)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "Object.real",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 59,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "methodAlias",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 63,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/symbolName",
+      "stack": "Error: symbol\n    at [Symbol.iterator] (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:68:15)\n    at symbolName (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:71:23)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "[Symbol.iterator]",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 68,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "symbolName",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 71,
+          "columnNumber": 23,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/nameWithParens",
+      "stack": "Error: weird name\n    at render (legacy) view (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:75:13)\n    at nameWithParens (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:78:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "render (legacy) view",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 75,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "nameWithParens",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 78,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/evalCall",
+      "stack": "Error: eval\n    at inner (eval at evalCall (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:81:5), <anonymous>:1:27)\n    at eval (eval at evalCall (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:81:5), <anonymous>:1:48)\n    at evalCall (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:81:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "inner",
+          "fileName": "<anonymous>",
+          "lineNumber": 1,
+          "columnNumber": 27,
+          "isNative": false,
+          "isEval": true,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": "eval at evalCall (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:81:5)"
+        },
+        {
+          "functionName": "eval",
+          "fileName": "<anonymous>",
+          "lineNumber": 1,
+          "columnNumber": 48,
+          "isNative": false,
+          "isEval": true,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": "eval at evalCall (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:81:5)"
+        },
+        {
+          "functionName": "evalCall",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 81,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/nestedEval",
+      "stack": "Error: nested eval\n    at eval (eval at <anonymous> (eval at nestedEval (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:84:5)), <anonymous>:1:7)\n    at eval (eval at nestedEval (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:84:5), <anonymous>:1:1)\n    at nestedEval (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:84:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "eval",
+          "fileName": "<anonymous>",
+          "lineNumber": 1,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": true,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": "eval at <anonymous> (eval at nestedEval (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:84:5))"
+        },
+        {
+          "functionName": "eval",
+          "fileName": "<anonymous>",
+          "lineNumber": 1,
+          "columnNumber": 1,
+          "isNative": false,
+          "isEval": true,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": "eval at nestedEval (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:84:5)"
+        },
+        {
+          "functionName": "nestedEval",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 84,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/newFunction",
+      "stack": "Error: new Function\n    at eval (eval at newFunction (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:87:5), <anonymous>:3:7)\n    at newFunction (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:87:62)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "eval",
+          "fileName": "<anonymous>",
+          "lineNumber": 3,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": true,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": "eval at newFunction (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:87:5)"
+        },
+        {
+          "functionName": "newFunction",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 87,
+          "columnNumber": 62,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/builtinCallback",
+      "stack": "Error: map\n    at mapper (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:91:13)\n    at Array.map (<anonymous>)\n    at builtinCallback (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:90:9)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "mapper",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 91,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Array.map",
+          "fileName": null,
+          "lineNumber": null,
+          "columnNumber": null,
+          "isNative": true,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "builtinCallback",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 90,
+          "columnNumber": 9,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/builtinThrows",
+      "stack": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at builtinThrows (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:95:10)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "JSON.parse",
+          "fileName": null,
+          "lineNumber": null,
+          "columnNumber": null,
+          "isNative": true,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "builtinThrows",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 95,
+          "columnNumber": 10,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/promiseExecutor",
+      "stack": "Error: executor\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:100:15\n    at new Promise (<anonymous>)\n    at promiseExecutor (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:99:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 100,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Promise",
+          "fileName": null,
+          "lineNumber": null,
+          "columnNumber": null,
+          "isNative": true,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": true,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "promiseExecutor",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 99,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/generator",
+      "stack": "Error: generator\n    at steps (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:106:13)\n    at steps.next (<anonymous>)\n    at generator (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:108:13)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "steps",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 106,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "steps.next",
+          "fileName": null,
+          "lineNumber": null,
+          "columnNumber": null,
+          "isNative": true,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "generator",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 108,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/asyncChain",
+      "stack": "Error: async\n    at load (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:113:13)\n    at async handler (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:116:7)\n    at async asyncChain (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:118:5)\n    at async capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:7)\n    at async file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:31",
+      "frames": [
+        {
+          "functionName": "load",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 113,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "handler",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 116,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "asyncChain",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 118,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 31,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/promiseAll",
+      "stack": "Error: Promise.all\n    at task (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:123:13)\n    at async Promise.all (index 1)\n    at async promiseAll (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:125:5)\n    at async capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:7)\n    at async file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:31",
+      "frames": [
+        {
+          "functionName": "task",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 123,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Promise.all",
+          "fileName": null,
+          "lineNumber": null,
+          "columnNumber": null,
+          "isNative": true,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "promiseAll",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 125,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 31,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/asyncGenerator",
+      "stack": "Error: async generator\n    at feed (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:130:13)\n    at async asyncGenerator (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:132:22)\n    at async capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:7)\n    at async file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:31",
+      "frames": [
+        {
+          "functionName": "feed",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 130,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "asyncGenerator",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 132,
+          "columnNumber": 22,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 31,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/dataUrlModule",
+      "stack": "Error: data\n    at boom (data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1:1:32)\n    at data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1:1:54\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:633:26\n    at async dataUrlModule (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:136:5)\n    at async capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:7)\n    at async file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:31",
+      "frames": [
+        {
+          "functionName": "boom",
+          "fileName": "data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1",
+          "lineNumber": 1,
+          "columnNumber": 32,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1",
+          "lineNumber": 1,
+          "columnNumber": 54,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "ModuleJob.run",
+          "fileName": "node:internal/modules/esm/module_job",
+          "lineNumber": 439,
+          "columnNumber": 25,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "node:internal/modules/esm/loader",
+          "lineNumber": 633,
+          "columnNumber": 26,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "dataUrlModule",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 136,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 31,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": true,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/proxyTrap",
+      "stack": "Error: proxy\n    at Object.get (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:141:15)\n    at proxyTrap (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:144:14)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "Object.get",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 141,
+          "columnNumber": 15,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "proxyTrap",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 144,
+          "columnNumber": 14,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/timerCallback",
+      "stack": "TypeError: Cannot read properties of null (reading 'missing')\n    at Timeout.onTimer [as _onTimeout] (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:150:16)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)",
+      "frames": [
+        {
+          "functionName": "Timeout.onTimer [as _onTimeout]",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 150,
+          "columnNumber": 16,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "listOnTimeout",
+          "fileName": "node:internal/timers",
+          "lineNumber": 605,
+          "columnNumber": 17,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "process.processTimers",
+          "fileName": "node:internal/timers",
+          "lineNumber": 541,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "esm/wasmImport",
+      "stack": "Error: wasm\n    at f (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:166:17)\n    at wasm://wasm/c578486a:wasm-function[1]:0x29\n    at wasmImport (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:170:22)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "f",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 166,
+          "columnNumber": 17,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "wasm://wasm/c578486a",
+          "lineNumber": 1,
+          "columnNumber": 42,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "wasmImport",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs",
+          "lineNumber": 170,
+          "columnNumber": 22,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "cjs/commonjs",
+      "stack": "Error: commonjs\n    at readConfig (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:9:13)\n    at commonjs (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:11:5)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "readConfig",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 9,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "commonjs",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 11,
+          "columnNumber": 5,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "cjs/vmNamedScript",
+      "stack": "virtual (vm) script.js:1\nfunction run() { throw new Error(\"vm\") }\n                 ^\n\nError: vm\n    at run (virtual (vm) script.js:1:24)\n    at virtual (vm) script.js:2:1\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at vmNamedScript (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:14:8)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "run",
+          "fileName": "virtual (vm) script.js",
+          "lineNumber": 1,
+          "columnNumber": 24,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "virtual (vm) script.js",
+          "lineNumber": 2,
+          "columnNumber": 1,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Script.runInContext",
+          "fileName": "node:vm",
+          "lineNumber": 149,
+          "columnNumber": 12,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Script.runInNewContext",
+          "fileName": "node:vm",
+          "lineNumber": 154,
+          "columnNumber": 17,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Object.runInNewContext",
+          "fileName": "node:vm",
+          "lineNumber": 310,
+          "columnNumber": 38,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "vmNamedScript",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 14,
+          "columnNumber": 8,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "cjs/vmAnonymousScript",
+      "stack": "evalmachine.<anonymous>:1\nthrow new Error(\"vm anonymous\")\n^\n\nError: vm anonymous\n    at evalmachine.<anonymous>:1:7\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at vmAnonymousScript (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:17:8)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": null,
+          "fileName": "evalmachine.<anonymous>",
+          "lineNumber": 1,
+          "columnNumber": 7,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Script.runInContext",
+          "fileName": "node:vm",
+          "lineNumber": 149,
+          "columnNumber": 12,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Script.runInNewContext",
+          "fileName": "node:vm",
+          "lineNumber": 154,
+          "columnNumber": 17,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "Object.runInNewContext",
+          "fileName": "node:vm",
+          "lineNumber": 310,
+          "columnNumber": 38,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "vmAnonymousScript",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 17,
+          "columnNumber": 8,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    },
+    {
+      "name": "cjs/callAndApply",
+      "stack": "Error: call\n    at target (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:21:13)\n    at callAndApply (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:23:12)\n    at capture (file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:62:13)\n    at file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs:87:37",
+      "frames": [
+        {
+          "functionName": "target",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 21,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "callAndApply",
+          "fileName": "C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs",
+          "lineNumber": 23,
+          "columnNumber": 12,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": "capture",
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 62,
+          "columnNumber": 13,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        },
+        {
+          "functionName": null,
+          "fileName": "file:///C:/Users/Dev%20User/stacktern/scripts/capture-fixtures.mjs",
+          "lineNumber": 87,
+          "columnNumber": 37,
+          "isNative": false,
+          "isEval": false,
+          "isAsync": false,
+          "isConstructor": false,
+          "evalOrigin": null
+        }
+      ]
+    }
+  ]
+}

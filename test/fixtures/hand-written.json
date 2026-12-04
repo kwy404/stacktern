@@ -1,0 +1,201 @@
+{
+  "source": "hand written",
+  "note": "Written by hand following each engine's documented format. Frames list only the fields that differ from the defaults (null names and positions, false flags, no eval origin).",
+  "references": {
+    "v8": "https://v8.dev/docs/stack-trace-api",
+    "spidermonkey": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error/stack",
+    "jsc": "https://webkit.org/blog/ (Safari prints name@url:line:column, global code, eval code and [native code])"
+  },
+  "fixtures": [
+    {
+      "name": "chrome/vite-dev-server",
+      "engine": "Chrome (V8)",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at UserCard (http://localhost:5173/src/components/UserCard.tsx?t=1712345678901:12:27)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=3f9a1c2b:11548:26)\n    at HTMLButtonElement.<anonymous> (http://localhost:5173/src/main.ts:40:11)\n    at async loadUser (http://localhost:5173/@fs/home/ana/shared/api.ts:18:20)",
+      "frames": [
+        { "functionName": "UserCard", "fileName": "http://localhost:5173/src/components/UserCard.tsx?t=1712345678901", "lineNumber": 12, "columnNumber": 27 },
+        { "functionName": "renderWithHooks", "fileName": "http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=3f9a1c2b", "lineNumber": 11548, "columnNumber": 26 },
+        { "functionName": "HTMLButtonElement.<anonymous>", "fileName": "http://localhost:5173/src/main.ts", "lineNumber": 40, "columnNumber": 11 },
+        { "functionName": "loadUser", "fileName": "http://localhost:5173/@fs/home/ana/shared/api.ts", "lineNumber": 18, "columnNumber": 20, "isAsync": true }
+      ]
+    },
+    {
+      "name": "chrome/webpack",
+      "engine": "Chrome (V8)",
+      "stack": "Error: Request failed\n    at fetchJson (webpack-internal:///./src/api/client.js:21:11)\n    at async Promise.all (index 2)\n    at async Dashboard (webpack://my-app/./src/pages/Dashboard.jsx?a1b2:33:5)\n    at Module../src/index.js (https://cdn.example.com/static/js/main.8f3a2c1d.js:2:10423)\n    at __webpack_require__ (https://cdn.example.com/static/js/runtime.js:1:552)",
+      "frames": [
+        { "functionName": "fetchJson", "fileName": "webpack-internal:///./src/api/client.js", "lineNumber": 21, "columnNumber": 11 },
+        { "functionName": "Promise.all", "isNative": true, "isAsync": true },
+        { "functionName": "Dashboard", "fileName": "webpack://my-app/./src/pages/Dashboard.jsx?a1b2", "lineNumber": 33, "columnNumber": 5, "isAsync": true },
+        { "functionName": "Module../src/index.js", "fileName": "https://cdn.example.com/static/js/main.8f3a2c1d.js", "lineNumber": 2, "columnNumber": 10423 },
+        { "functionName": "__webpack_require__", "fileName": "https://cdn.example.com/static/js/runtime.js", "lineNumber": 1, "columnNumber": 552 }
+      ]
+    },
+    {
+      "name": "chrome/eval-and-new-function",
+      "engine": "Chrome (V8)",
+      "stack": "Error: bad template\n    at compiled (eval at compile (https://example.com/js/templates.js:52:16), <anonymous>:3:9)\n    at eval (eval at run (https://example.com/js/app.js:40:9), <anonymous>:1:7)\n    at run (https://example.com/js/app.js:40:9)\n    at Array.forEach (<anonymous>)\n    at https://example.com/js/app.js:61:3",
+      "frames": [
+        { "functionName": "compiled", "fileName": "<anonymous>", "lineNumber": 3, "columnNumber": 9, "isEval": true, "evalOrigin": { "functionName": "compile", "fileName": "https://example.com/js/templates.js", "lineNumber": 52, "columnNumber": 16, "evalOrigin": null } },
+        { "functionName": "eval", "fileName": "<anonymous>", "lineNumber": 1, "columnNumber": 7, "isEval": true, "evalOrigin": { "functionName": "run", "fileName": "https://example.com/js/app.js", "lineNumber": 40, "columnNumber": 9, "evalOrigin": null } },
+        { "functionName": "run", "fileName": "https://example.com/js/app.js", "lineNumber": 40, "columnNumber": 9 },
+        { "functionName": "Array.forEach", "isNative": true },
+        { "fileName": "https://example.com/js/app.js", "lineNumber": 61, "columnNumber": 3 }
+      ]
+    },
+    {
+      "name": "chrome/blob-worker-and-extension",
+      "engine": "Chrome (V8)",
+      "stack": "Error: worker failed\n    at self.onmessage (blob:https://app.example.com/6f1c2a8e-3b7d-4c9e-9a51-2d4f8e7b1c03:1:120)\n    at inject (chrome-extension://abcdefghijklmnopabcdefghijklmnop/content.js:8:15)\n    at new Store (https://app.example.com:8443/js/store.js?v=2&lang=en:14:9)\n    at Object.<anonymous> (<anonymous>:1:1)",
+      "frames": [
+        { "functionName": "self.onmessage", "fileName": "blob:https://app.example.com/6f1c2a8e-3b7d-4c9e-9a51-2d4f8e7b1c03", "lineNumber": 1, "columnNumber": 120 },
+        { "functionName": "inject", "fileName": "chrome-extension://abcdefghijklmnopabcdefghijklmnop/content.js", "lineNumber": 8, "columnNumber": 15 },
+        { "functionName": "Store", "fileName": "https://app.example.com:8443/js/store.js?v=2&lang=en", "lineNumber": 14, "columnNumber": 9, "isConstructor": true },
+        { "functionName": "Object.<anonymous>", "fileName": "<anonymous>", "lineNumber": 1, "columnNumber": 1 }
+      ]
+    },
+    {
+      "name": "chrome/wasm",
+      "engine": "Chrome (V8)",
+      "stack": "RuntimeError: unreachable\n    at $panic (wasm://wasm/0019bd3a:wasm-function[12]:0x4f2)\n    at wasm://wasm/0019bd3a:wasm-function[3]:0x1a\n    at run (https://example.com/js/loader.js:9:22)",
+      "frames": [
+        { "functionName": "$panic", "fileName": "wasm://wasm/0019bd3a", "lineNumber": 1, "columnNumber": 1267 },
+        { "fileName": "wasm://wasm/0019bd3a", "lineNumber": 1, "columnNumber": 27 },
+        { "functionName": "run", "fileName": "https://example.com/js/loader.js", "lineNumber": 9, "columnNumber": 22 }
+      ]
+    },
+    {
+      "name": "node/linux-paths",
+      "engine": "Node (V8)",
+      "stack": "Error: ENOENT: no such file or directory, open 'config.json'\n    at Object.openSync (node:fs:573:18)\n    at readConfig (/home/ana/my app (copy)/server.js:3:9)\n    at Server.<anonymous> (/home/ana/my app (copy)/node_modules/@scope/http-kit/lib/server.js:88:20)\n    at Server.emit (node:events:519:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
+      "frames": [
+        { "functionName": "Object.openSync", "fileName": "node:fs", "lineNumber": 573, "columnNumber": 18 },
+        { "functionName": "readConfig", "fileName": "/home/ana/my app (copy)/server.js", "lineNumber": 3, "columnNumber": 9 },
+        { "functionName": "Server.<anonymous>", "fileName": "/home/ana/my app (copy)/node_modules/@scope/http-kit/lib/server.js", "lineNumber": 88, "columnNumber": 20 },
+        { "functionName": "Server.emit", "fileName": "node:events", "lineNumber": 519, "columnNumber": 28 },
+        { "functionName": "process.processTicksAndRejections", "fileName": "node:internal/process/task_queues", "lineNumber": 95, "columnNumber": 5 }
+      ]
+    },
+    {
+      "name": "node/windows-unc-and-old-native",
+      "engine": "Node (V8)",
+      "stack": "Error: old style\n    at Array.forEach (native)\n    at handler (\\\\server\\share\\app\\index.js:7:3)\n    at D:\\a\\repo\\test.js:1:1",
+      "frames": [
+        { "functionName": "Array.forEach", "isNative": true },
+        { "functionName": "handler", "fileName": "\\\\server\\share\\app\\index.js", "lineNumber": 7, "columnNumber": 3 },
+        { "fileName": "D:\\a\\repo\\test.js", "lineNumber": 1, "columnNumber": 1 }
+      ]
+    },
+    {
+      "name": "deno/remote-modules",
+      "engine": "Deno (V8)",
+      "stack": "error: Uncaught (in promise) Error: not found\n    at readConfig (file:///home/ana/project/config.ts:14:11)\n    at https://deno.land/std@0.224.0/path/mod.ts:3:1\n    at async Object.readTextFile (ext:deno_fs/30_fs.js:878:24)\n    at async main (file:///home/ana/project/main.ts:5:18)",
+      "frames": [
+        { "functionName": "readConfig", "fileName": "file:///home/ana/project/config.ts", "lineNumber": 14, "columnNumber": 11 },
+        { "fileName": "https://deno.land/std@0.224.0/path/mod.ts", "lineNumber": 3, "columnNumber": 1 },
+        { "functionName": "Object.readTextFile", "fileName": "ext:deno_fs/30_fs.js", "lineNumber": 878, "columnNumber": 24, "isAsync": true },
+        { "functionName": "main", "fileName": "file:///home/ana/project/main.ts", "lineNumber": 5, "columnNumber": 18, "isAsync": true }
+      ]
+    },
+    {
+      "name": "edge-legacy/chakra",
+      "engine": "Edge Legacy (Chakra)",
+      "stack": "TypeError: Unable to get property 'name' of undefined or null reference\n   at Anonymous function (http://localhost:8080/js/app.js:10:5)\n   at render (http://localhost:8080/js/app.js:31:3)\n   at Global code (http://localhost:8080/js/app.js:40:1)",
+      "frames": [
+        { "functionName": "Anonymous function", "fileName": "http://localhost:8080/js/app.js", "lineNumber": 10, "columnNumber": 5 },
+        { "functionName": "render", "fileName": "http://localhost:8080/js/app.js", "lineNumber": 31, "columnNumber": 3 },
+        { "functionName": "Global code", "fileName": "http://localhost:8080/js/app.js", "lineNumber": 40, "columnNumber": 1 }
+      ]
+    },
+    {
+      "name": "hermes/react-native",
+      "engine": "React Native (Hermes, V8 style)",
+      "stack": "Error: Network request failed\n    at onPress (http://10.0.2.2:8081/index.bundle?platform=android&dev=true&minify=false:1234:56)\n    at call (native)\n    at anonymous (address at index.android.bundle:1:9877)",
+      "frames": [
+        { "functionName": "onPress", "fileName": "http://10.0.2.2:8081/index.bundle?platform=android&dev=true&minify=false", "lineNumber": 1234, "columnNumber": 56 },
+        { "functionName": "call", "isNative": true },
+        { "functionName": "anonymous", "fileName": "index.android.bundle", "lineNumber": 1, "columnNumber": 9877 }
+      ]
+    },
+    {
+      "name": "firefox/basic",
+      "engine": "Firefox (SpiderMonkey)",
+      "stack": "trace@file:///C:/site/example.html:9:17\nb@file:///C:/site/example.html:16:13\na@file:///C:/site/example.html:19:13\n@file:///C:/site/example.html:21:9\n",
+      "frames": [
+        { "functionName": "trace", "fileName": "file:///C:/site/example.html", "lineNumber": 9, "columnNumber": 17 },
+        { "functionName": "b", "fileName": "file:///C:/site/example.html", "lineNumber": 16, "columnNumber": 13 },
+        { "functionName": "a", "fileName": "file:///C:/site/example.html", "lineNumber": 19, "columnNumber": 13 },
+        { "fileName": "file:///C:/site/example.html", "lineNumber": 21, "columnNumber": 9 }
+      ]
+    },
+    {
+      "name": "firefox/async-and-anonymous",
+      "engine": "Firefox (SpiderMonkey)",
+      "stack": "load@https://example.com/js/app.js:10:11\nasync*handler@https://example.com/js/app.js:14:9\nrender/<@https://example.com/js/app.js:22:7\npromise callback*init@https://example.com/js/app.js:30:5\nsetTimeout handler*@https://example.com/js/app.js:41:3\nEventListener.handleEvent*@https://example.com/js/app.js:50:1\n",
+      "frames": [
+        { "functionName": "load", "fileName": "https://example.com/js/app.js", "lineNumber": 10, "columnNumber": 11 },
+        { "functionName": "handler", "fileName": "https://example.com/js/app.js", "lineNumber": 14, "columnNumber": 9, "isAsync": true },
+        { "functionName": "render/<", "fileName": "https://example.com/js/app.js", "lineNumber": 22, "columnNumber": 7 },
+        { "functionName": "init", "fileName": "https://example.com/js/app.js", "lineNumber": 30, "columnNumber": 5, "isAsync": true },
+        { "fileName": "https://example.com/js/app.js", "lineNumber": 41, "columnNumber": 3, "isAsync": true },
+        { "fileName": "https://example.com/js/app.js", "lineNumber": 50, "columnNumber": 1, "isAsync": true }
+      ]
+    },
+    {
+      "name": "firefox/eval-and-function",
+      "engine": "Firefox (SpiderMonkey)",
+      "stack": "@https://example.com/js/app.js line 7 > eval line 1 > eval:1:1\n@https://example.com/js/app.js line 7 > eval:1:1\ncompile@https://example.com/js/app.js line 12 > Function:3:9\n@https://example.com/js/app.js:7:1\n",
+      "frames": [
+        { "fileName": "https://example.com/js/app.js line 7 > eval line 1 > eval", "lineNumber": 1, "columnNumber": 1, "isEval": true, "evalOrigin": { "functionName": null, "fileName": "https://example.com/js/app.js line 7 > eval", "lineNumber": 1, "columnNumber": null, "evalOrigin": { "functionName": null, "fileName": "https://example.com/js/app.js", "lineNumber": 7, "columnNumber": null, "evalOrigin": null } } },
+        { "fileName": "https://example.com/js/app.js line 7 > eval", "lineNumber": 1, "columnNumber": 1, "isEval": true, "evalOrigin": { "functionName": null, "fileName": "https://example.com/js/app.js", "lineNumber": 7, "columnNumber": null, "evalOrigin": null } },
+        { "functionName": "compile", "fileName": "https://example.com/js/app.js line 12 > Function", "lineNumber": 3, "columnNumber": 9, "isEval": true, "evalOrigin": { "functionName": null, "fileName": "https://example.com/js/app.js", "lineNumber": 12, "columnNumber": null, "evalOrigin": null } },
+        { "fileName": "https://example.com/js/app.js", "lineNumber": 7, "columnNumber": 1 }
+      ]
+    },
+    {
+      "name": "firefox/urls",
+      "engine": "Firefox (SpiderMonkey)",
+      "stack": "fetchUser@http://localhost:3000/node_modules/@tanstack/query-core/build/modern/query.js?v=9c1d:120:14\n./src/index.js/<@webpack-internal:///./src/index.js:12:5\nonClick@moz-extension://2c127fa4-62c7-7e4f-90e5-472b45eecfdc/popup.js:4:3\nloadModule@resource://gre/modules/Loader.sys.mjs:88:12\n@debugger eval code:1:1\nold@https://example.com/legacy.js:12\n",
+      "frames": [
+        { "functionName": "fetchUser", "fileName": "http://localhost:3000/node_modules/@tanstack/query-core/build/modern/query.js?v=9c1d", "lineNumber": 120, "columnNumber": 14 },
+        { "functionName": "./src/index.js/<", "fileName": "webpack-internal:///./src/index.js", "lineNumber": 12, "columnNumber": 5 },
+        { "functionName": "onClick", "fileName": "moz-extension://2c127fa4-62c7-7e4f-90e5-472b45eecfdc/popup.js", "lineNumber": 4, "columnNumber": 3 },
+        { "functionName": "loadModule", "fileName": "resource://gre/modules/Loader.sys.mjs", "lineNumber": 88, "columnNumber": 12 },
+        { "fileName": "debugger eval code", "lineNumber": 1, "columnNumber": 1, "isEval": true },
+        { "functionName": "old", "fileName": "https://example.com/legacy.js", "lineNumber": 12 }
+      ]
+    },
+    {
+      "name": "safari/basic",
+      "engine": "Safari (JavaScriptCore)",
+      "stack": "fetchUser@https://example.com/js/api.js:22:24\n@https://example.com/js/app.js:5:30\nforEach@[native code]\nglobal code@https://example.com/js/app.js:9:12",
+      "frames": [
+        { "functionName": "fetchUser", "fileName": "https://example.com/js/api.js", "lineNumber": 22, "columnNumber": 24 },
+        { "fileName": "https://example.com/js/app.js", "lineNumber": 5, "columnNumber": 30 },
+        { "functionName": "forEach", "isNative": true },
+        { "functionName": "global code", "fileName": "https://example.com/js/app.js", "lineNumber": 9, "columnNumber": 12 }
+      ]
+    },
+    {
+      "name": "safari/eval-and-modules",
+      "engine": "Safari (JavaScriptCore)",
+      "stack": "eval code\neval@[native code]\nrun@https://example.com/js/app.js:3:5\nmodule code@http://localhost:8080/src/main.mjs?import:3:7\n[native code]",
+      "frames": [
+        { "functionName": "eval code", "isEval": true },
+        { "functionName": "eval", "isNative": true },
+        { "functionName": "run", "fileName": "https://example.com/js/app.js", "lineNumber": 3, "columnNumber": 5 },
+        { "functionName": "module code", "fileName": "http://localhost:8080/src/main.mjs?import", "lineNumber": 3, "columnNumber": 7 },
+        { "isNative": true }
+      ]
+    },
+    {
+      "name": "safari/webpack-and-blob",
+      "engine": "Safari (JavaScriptCore)",
+      "stack": "render@webpack:///./src/App.jsx?3c1e:41:19\nonmessage@blob:https://example.com/0b6c1e2f-8d7a-4c33-a1b2-9f0e7d6c5b4a:1:88\n@user-script:3:12",
+      "frames": [
+        { "functionName": "render", "fileName": "webpack:///./src/App.jsx?3c1e", "lineNumber": 41, "columnNumber": 19 },
+        { "functionName": "onmessage", "fileName": "blob:https://example.com/0b6c1e2f-8d7a-4c33-a1b2-9f0e7d6c5b4a", "lineNumber": 1, "columnNumber": 88 },
+        { "fileName": "user-script", "lineNumber": 3, "columnNumber": 12 }
+      ]
+    }
+  ]
+}

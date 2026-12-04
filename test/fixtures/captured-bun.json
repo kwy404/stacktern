@@ -1,0 +1,116 @@
+{
+  "engine": "Bun 1.3.14",
+  "platform": "win32 x64",
+  "source": "captured",
+  "note": "Recorded by scripts/capture-fixtures.mjs. The repository path is replaced by \"C:\\\\Users\\\\Dev User\\\\stacktern\".",
+  "fixtures": [
+    {
+      "name": "esm/plain",
+      "stack": "Error: plain\n    at thrower (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:10:17)\n    at plain (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:12:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/constructor",
+      "stack": "Error: constructor\n    at new Widget (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:17:19)\n    at constructor (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:20:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/anonymousClass",
+      "stack": "Error: anonymous class\n    at <anonymous> (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:25:19)\n    at anonymousClass (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:23:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/staticMethod",
+      "stack": "Error: static\n    at load (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:32:19)\n    at staticMethod (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:35:11)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/getter",
+      "stack": "Error: getter\n    at value (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:40:19)\n    at getter (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:42:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/privateMethod",
+      "stack": "Error: private\n    at #open (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:48:19)\n    at run (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:51:14)\n    at privateMethod (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:54:17)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/methodAlias",
+      "stack": "Error: alias\n    at real (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:59:19)\n    at methodAlias (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:63:7)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/symbolName",
+      "stack": "Error: symbol\n    at [Symbol.iterator] (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:68:19)\n    at symbolName (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:71:14)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/nameWithParens",
+      "stack": "Error: weird name\n    at render (legacy) view (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:75:17)\n    at nameWithParens (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:78:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/evalCall",
+      "stack": "Error: eval\n    at inner (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:1:36)\n    at <anonymous> (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:1:48)\n    at eval (unknown)\n    at evalCall (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:81:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/nestedEval",
+      "stack": "Error: nested eval\n    at <anonymous> (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:1:16)\n    at eval (unknown)\n    at <anonymous> (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:1:5)\n    at eval (unknown)\n    at nestedEval (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:84:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/newFunction",
+      "stack": "Error: new Function\n    at anonymous (file:///C:/Users/Dev%20User/stacktern/scripts/capture/scenarios.mjs:3:16)\n    at newFunction (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:87:61)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/builtinCallback",
+      "stack": "Error: map\n    at mapper (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:91:17)\n    at map (native:1:11)\n    at builtinCallback (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:90:9)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/builtinThrows",
+      "stack": "SyntaxError: JSON Parse error: Expected '}'\n    at <parse> (:0)\n    at parse (unknown)\n    at builtinThrows (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:95:10)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/promiseExecutor",
+      "stack": "Error: executor\n    at <anonymous> (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:100:19)\n    at new Promise (native:1:11)\n    at promiseExecutor (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:99:9)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/generator",
+      "stack": "Error: generator\n    at steps (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:106:17)\n    at generator (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:108:13)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/asyncChain",
+      "stack": "Error: async\n    at load (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:113:17)\n    at async handler (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:116:13)\n    at async asyncChain (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:118:11)\n    at async capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)"
+    },
+    {
+      "name": "esm/promiseAll",
+      "stack": "Error: Promise.all\n    at task (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:123:17)\n    at async promiseAll (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:125:19)\n    at async capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)"
+    },
+    {
+      "name": "esm/asyncGenerator",
+      "stack": "Error: async generator\n    at feed (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:130:17)"
+    },
+    {
+      "name": "esm/dataUrlModule",
+      "stack": "Error: data\n    at boom (data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1:1:36)\n    at data:text/javascript,export%20function%20boom()%20%7B%20throw%20new%20Error(%22data%22)%3B%20%7D%3B%20boom()%3B%2F%2F1:1:54"
+    },
+    {
+      "name": "esm/proxyTrap",
+      "stack": "Error: proxy\n    at get (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:141:19)\n    at proxyTrap (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:143:6)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "esm/timerCallback",
+      "stack": "TypeError: null is not an object (evaluating 'null.missing')\n    at onTimer (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:150:11)"
+    },
+    {
+      "name": "esm/wasmImport",
+      "stack": "Error: wasm\n    at f (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:166:21)\n    at unknown\n    at wasmImport (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.mjs:170:22)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "cjs/commonjs",
+      "stack": "Error: commonjs\n    at readConfig (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:9:17)\n    at commonjs (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:11:5)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "cjs/vmNamedScript",
+      "stack": "virtual (vm) script.js:1\nError: vm\n    at run (virtual (vm) script.js:1:33)\n    at virtual (vm) script.js:2:4\n    at runInNewContext (unknown)\n    at vmNamedScript (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:14:8)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "cjs/vmAnonymousScript",
+      "stack": "evalmachine.<anonymous>:1\nError: vm anonymous\n    at file:///:1:16\n    at runInNewContext (unknown)\n    at vmAnonymousScript (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:17:8)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    },
+    {
+      "name": "cjs/callAndApply",
+      "stack": "Error: call\n    at target (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:21:17)\n    at callAndApply (C:\\Users\\Dev User\\stacktern\\scripts\\capture\\scenarios.cjs:23:12)\n    at capture (C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:98:13)\n    at C:\\Users\\Dev User\\stacktern\\scripts\\capture-fixtures.mjs:123:37"
+    }
+  ]
+}
