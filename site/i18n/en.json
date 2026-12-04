@@ -187,8 +187,25 @@
     "mit": "MIT licensed. Made by"
   },
   "nf": {
-    "title": "This frame has no location",
+    "title": "This specimen has no location",
     "text": "The page you followed is not here. It may have moved, or the link was mistyped.",
     "home": "Back to the home page"
+  },
+  "j": {
+    "plate": "Plate",
+    "fig": "Fig.",
+    "install": "Pack it:",
+    "sketch1": "wing span: 4.6 kB, no dependencies",
+    "sketch2": "seen in V8, SpiderMonkey and JavaScriptCore",
+    "sample": "Field sample",
+    "collected": "collected from error.stack",
+    "stampHint": "stamp another engine",
+    "labels": "Specimen labels",
+    "habitats": "Observed habitats:",
+    "hoverHint": "Point at a label to find its line in the sample.",
+    "cards": "Labels",
+    "key": "Key to related species",
+    "colophonTitle": "Colophon.",
+    "colophon": "Set in Fraunces, Literata, Caveat and DM Mono, on archival paper."
   }
 }

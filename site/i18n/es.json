@@ -187,8 +187,25 @@
     "mit": "Licencia MIT. Creado por"
   },
   "nf": {
-    "title": "Este frame no tiene ubicación",
+    "title": "Este espécimen no tiene ubicación",
     "text": "La página que buscabas no está aquí. Puede que se haya movido, o que el enlace esté mal escrito.",
     "home": "Volver a la página de inicio"
+  },
+  "j": {
+    "plate": "Lámina",
+    "fig": "Fig.",
+    "install": "A la mochila:",
+    "sketch1": "envergadura: 4,6 kB, sin dependencias",
+    "sketch2": "avistado en V8, SpiderMonkey y JavaScriptCore",
+    "sample": "Muestra de campo",
+    "collected": "recolectada de error.stack",
+    "stampHint": "sella otro motor",
+    "labels": "Etiquetas de espécimen",
+    "habitats": "Hábitats observados:",
+    "hoverHint": "Señala una etiqueta para hallar su línea en la muestra.",
+    "cards": "Etiquetas",
+    "key": "Clave de especies afines",
+    "colophonTitle": "Colofón.",
+    "colophon": "Compuesto en Fraunces, Literata, Caveat y DM Mono, sobre papel de archivo."
   }
 }

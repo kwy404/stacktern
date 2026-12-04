@@ -187,8 +187,25 @@
     "mit": "Licença MIT. Criado por"
   },
   "nf": {
-    "title": "Este frame não tem localização",
+    "title": "Este espécime não tem localização",
     "text": "A página que você procurou não está aqui. Ela pode ter sido movida, ou o link foi digitado errado.",
     "home": "Voltar para a página inicial"
+  },
+  "j": {
+    "plate": "Prancha",
+    "fig": "Fig.",
+    "install": "Leve na bagagem:",
+    "sketch1": "envergadura: 4,6 kB, sem dependências",
+    "sketch2": "avistado no V8, no SpiderMonkey e no JavaScriptCore",
+    "sample": "Amostra de campo",
+    "collected": "coletada de error.stack",
+    "stampHint": "carimbe outro motor",
+    "labels": "Etiquetas de espécime",
+    "habitats": "Habitats observados:",
+    "hoverHint": "Aponte para uma etiqueta para achar sua linha na amostra.",
+    "cards": "Etiquetas",
+    "key": "Chave de espécies afins",
+    "colophonTitle": "Colofão.",
+    "colophon": "Composto em Fraunces, Literata, Caveat e DM Mono, sobre papel de arquivo."
   }
 }

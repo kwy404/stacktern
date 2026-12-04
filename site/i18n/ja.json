@@ -187,8 +187,25 @@
     "mit": "MIT ライセンス。作者:"
   },
   "nf": {
-    "title": "このフレームには位置情報がありません",
+    "title": "この標本には産地がありません",
     "text": "お探しのページはここにはありません。移動したか、リンクが間違っている可能性があります。",
     "home": "ホームページに戻る"
+  },
+  "j": {
+    "plate": "図版",
+    "fig": "図",
+    "install": "荷造り：",
+    "sketch1": "翼開長：4.6 kB、依存なし",
+    "sketch2": "V8、SpiderMonkey、JavaScriptCoreで確認",
+    "sample": "野外採集サンプル",
+    "collected": "error.stack より採集",
+    "stampHint": "ほかのエンジンを押印する",
+    "labels": "標本ラベル",
+    "habitats": "確認された生息環境：",
+    "hoverHint": "ラベルにポインタを合わせると、サンプル内の該当行が見つかります。",
+    "cards": "ラベル",
+    "key": "近縁種の検索表",
+    "colophonTitle": "奥付。",
+    "colophon": "Fraunces、Literata、Caveat、DM Mono、Shippori Mincho、Klee One を使い、保存用紙に組みました。"
   }
 }
