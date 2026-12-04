@@ -87,10 +87,17 @@ const icon = (name, cls = '') => {
   return `<svg class="icon icon-${name}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
 };
 
+// A bar drawn like a pencil sketch: an ink outline and a hatched fill. The
+// first row is stacktern, hatched in rust.
+function hbar(frac, me) {
+  const w = Math.max(2, frac * 396).toFixed(1);
+  return `<svg class="hbar" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="1" y="2" width="398" height="12" fill="none" stroke="var(--rule-2)" stroke-dasharray="2 3"/><rect class="fill" x="2" y="3" width="${w}" height="10" fill="url(#${me ? 'hatch-rust' : 'hatch'})" stroke="${me ? 'var(--rust)' : 'var(--pen-soft)'}" stroke-width="1.2"/></svg>`;
+}
+
 function bars(rows, unit, maxOf) {
   const max = maxOf ?? Math.max(...rows.map((r) => r[1]));
   return rows
-    .map(([lib, v], i) => `<div class="brow${i === 0 ? ' me' : ''}"><span class="lib">${esc(lib)}</span><span class="bar" role="img" aria-label="${esc(lib)}: ${v}${unit}"><i style="--w:${((v / max) * 100).toFixed(1)}%"></i></span><span class="val">${v}${unit}</span></div>`)
+    .map(([lib, v], i) => `<div class="brow${i === 0 ? ' me' : ''}" role="img" aria-label="${esc(lib)}: ${v}${unit}"><span class="lib">${esc(lib)}</span>${hbar(v / max, i === 0)}<span class="val">${v}${unit}</span></div>`)
     .join('\n');
 }
 
@@ -154,10 +161,12 @@ const ENGINES = [
   ['React Native', 'Hermes', 'RN', '#6246ea'],
 ];
 
+const TICK = '<svg class="tick" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 13 C 7 15, 8 17, 9.5 19.5 C 12 13, 15 8, 21 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" filter="url(#rough)"/></svg>';
+
 function compareRows(t) {
-  const yes = `<span class="mark yes">${icon('check')}</span><span class="sr-only">yes</span>`;
-  const no = `<span class="mark no">${icon('x')}</span><span class="sr-only">no</span>`;
-  const part = `<span class="mark part">${esc(t.bn.partial)}</span>`;
+  const yes = `<svg class="mk mk-yes" viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false"><path d="M3 12 C 6 14, 8 16, 10 20 C 13 12, 17 6, 24 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" filter="url(#rough)"/></svg><span class="sr-only">yes</span>`;
+  const no = `<svg class="mk mk-no" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 4 L 16 16 M16 4 L 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#rough)"/></svg><span class="sr-only">no</span>`;
+  const part = `<span class="mk-part">${esc(t.bn.partial)}</span>`;
   const rows = [
     ['r1', yes, yes, yes],
     ['r2', yes, no, no],
@@ -173,13 +182,24 @@ function compareRows(t) {
   return rows.map(([k, a, b, c]) => `            <tr><th scope="row">${esc(t.bn[k])}</th><td class="hl">${a}</td><td>${b}</td><td>${c}</td></tr>`).join('\n');
 }
 
+function ruler() {
+  let out = '<line x1="0" y1="1" x2="1200" y2="1" stroke="var(--pen-soft)" stroke-width="1.2"/>';
+  for (let x = 0; x <= 1200; x += 10) {
+    const h = x % 100 === 0 ? 16 : x % 50 === 0 ? 11 : 6;
+    out += `<line x1="${x}" y1="1" x2="${x}" y2="${h}" stroke="var(--pen-soft)" stroke-width="${x % 100 === 0 ? 1.2 : 0.8}"/>`;
+  }
+  return out;
+}
+
+const POSTMARK = '<svg viewBox="0 0 110 110" width="110" height="110" focusable="false"><g fill="none" stroke="currentColor" filter="url(#rough)"><circle cx="55" cy="55" r="48" stroke-width="2.4"/><circle cx="55" cy="55" r="36" stroke-width="1.2"/><path d="M-6 40 C 20 30, 40 50, 60 40 S 100 30, 120 40 M-6 52 C 20 42, 40 62, 60 52 S 100 42, 120 52 M-6 64 C 20 54, 40 74, 60 64 S 100 54, 120 64" stroke-width="1.6" opacity=".7"/></g><text x="55" y="30" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="currentColor" letter-spacing="2">STACKTERN</text><text x="55" y="88" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="currentColor" letter-spacing="2">0.1.0</text></svg>';
+
 function sizeTable(t) {
   const rows = [
     [t.sp.everything, 4.6, '12.0 kB min, 4.1 kB brotli'],
     [t.sp.parseOnly, 2.3, '5.6 kB min, 2.1 kB brotli'],
   ];
   return `        <div class="size-table">\n${rows
-    .map(([label, gz, sub]) => `          <div class="size-row"><span class="lbl"><span>${esc(label)}</span><b>${gz} kB gzip</b></span><span class="meter"><i style="--w:${((gz / 6) * 100).toFixed(0)}%"></i></span><span class="sub">${sub}</span></div>`)
+    .map(([label, gz, sub], i) => `          <div class="size-row"><span class="lbl"><span>${esc(label)}</span><b>${gz} kB gzip</b></span>${hbar(gz / 6, i === 0)}<span class="sub">${sub}</span></div>`)
     .join('\n')}\n        </div>`;
 }
 
@@ -189,7 +209,7 @@ function faq(t) {
   const html = items
     .map(
       ([q, a], i) => `      <div class="acc-item" :class="{ open: a.open === ${i} }">
-        <h3><button type="button" class="acc-btn" id="fq-${i}" aria-controls="fa-${i}" :aria-expanded="a.open === ${i} ? 'true' : 'false'" aria-expanded="${i === 0}" @click="faqToggle(a, ${i})"><span>${q}</span><span class="chev">${icon('chevron-down')}</span></button></h3>
+        <h3><button type="button" class="acc-btn" id="fq-${i}" aria-controls="fa-${i}" :aria-expanded="a.open === ${i} ? 'true' : 'false'" aria-expanded="${i === 0}" @click="faqToggle(a, ${i})"><span class="q">${i + 1}.</span><span>${q}</span><span class="chev">${icon('chevron-down')}</span></button></h3>
         <div class="acc-panel" id="fa-${i}" role="region" aria-labelledby="fq-${i}"${i ? ' hidden' : ''} :hidden="a.open !== ${i}"><p>${a}</p></div>
       </div>`,
     )
@@ -234,18 +254,21 @@ function jsonLd(t, lang, url, faqItems) {
 
 const pageUrl = (lang) => (lang === 'en' ? SITE : `${SITE}${lang}/`);
 
-const emptyArt = `<svg viewBox="0 0 240 150" width="210" height="131" aria-hidden="true" focusable="false">
-                <ellipse cx="120" cy="138" rx="90" ry="8" fill="var(--a-line)" opacity=".6"/>
-                <rect x="40" y="56" width="160" height="78" rx="14" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
-                <rect x="56" y="74" width="90" height="8" rx="4" fill="var(--a-line)"/><rect x="56" y="92" width="122" height="8" rx="4" fill="var(--a-line)" opacity=".7"/><rect x="56" y="110" width="70" height="8" rx="4" fill="var(--a-line)" opacity=".5"/>
-                <rect x="40" y="56" width="160" height="78" rx="14" fill="none" stroke="var(--a-bar1)" stroke-dasharray="5 6" opacity=".6"/>
-                <use href="#tern" x="98" y="0" width="120" height="70"/>
-                <g fill="var(--a-spark)"><circle cx="30" cy="40" r="3"/><circle cx="214" cy="100" r="2.5"/><path d="M60 22 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/></g>
+const emptyArt = `<svg viewBox="0 0 240 160" width="220" height="147" aria-hidden="true" focusable="false">
+                <g filter="url(#wash)"><rect x="40" y="48" width="160" height="96" fill="var(--wash-sand)" opacity=".7"/></g>
+                <g fill="none" stroke="var(--pen)" stroke-linecap="round" filter="url(#rough)">
+                  <rect x="40" y="48" width="160" height="96" stroke-width="1.8"/>
+                  <rect x="50" y="58" width="140" height="76" stroke-width=".8" opacity=".6"/>
+                  <path d="M40 48 L 64 30 L 224 30 L 200 48 M224 30 L 224 120 L 200 144" stroke-width="1.4"/>
+                </g>
+                <rect x="84" y="78" width="72" height="34" fill="var(--paper-hi)" stroke="var(--rule-2)" stroke-dasharray="3 3"/>
+                <use href="#pin" x="108" y="66" width="20" height="25"/>
+                <text x="120" y="104" text-anchor="middle" class="hand-svg" fill="var(--pen-soft)">?</text>
               </svg>`;
 
 const FONTS = (lang) =>
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700' +
-  (lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : '') +
+  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&family=Caveat:wght@500..700&family=DM+Mono:wght@400;500' +
+  (lang === 'ja' ? '&family=Shippori+Mincho:wght@400;600&family=Klee+One:wght@400;600' : '') +
   '&display=swap';
 
 // On the English root only: on the first visit, send people whose browser
@@ -290,7 +313,7 @@ function buildPage(lang) {
   const f = faq(t);
   const code = codeBlocks();
   const data = {
-    strings: { copy: t.ui.copy, copied: t.ui.copied, anonymous: t.ui.anonymous, frames: t.ui.frames },
+    strings: { copy: t.ui.copy, copied: t.ui.copied, anonymous: t.ui.anonymous, frames: t.ui.frames, labels: t.j.labels },
     samples: samplesFor(t),
     heroSamples: heroSamples(),
     runtimes: [
@@ -320,7 +343,10 @@ function buildPage(lang) {
         `          <li><a href="${langHref(l)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="page"' : ''} @click="rememberLang('${l}')"><span>${LANG_NAMES[l]}</span>${l === lang ? icon('check') : `<span class="code">${l}</span>`}</a></li>`,
     ).join('\n'),
     footerLangs: LANGS.map((l) => `        <li><a href="${langHref(l)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}" @click="rememberLang('${l}')">${LANG_NAMES[l]}</a></li>`).join('\n'),
-    engines: ENGINES.map(([name, engine, mark, color]) => `      <li><span class="eng-mark" style="--m:${color}" aria-hidden="true">${mark}</span>${name}<small>${engine}</small></li>`).join('\n'),
+    engines: ENGINES.map(([name, engine, mark], i) => `      <li style="--r:${[-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.2][i]}deg"><span class="seal" aria-hidden="true">${mark}</span>${name}<small>${engine}</small></li>`).join('\n'),
+    tick: TICK,
+    ruler: ruler(),
+    postmark: POSTMARK,
     emptyArt,
     codeTabs: code.tabs,
     codePanels: code.panels,
@@ -353,36 +379,40 @@ function build404() {
 <link rel="stylesheet" href="${FONTS('en')}">
 <style>
 ${css}
-.nf { min-height: 100vh; display: grid; place-items: center; position: relative; overflow: hidden; isolation: isolate; padding: 40px 0; }
-.nf-inner { text-align: center; max-width: 640px; }
-.nf-art { width: min(440px, 100%); height: auto; margin: 0 auto 8px; display: block; }
-.nf h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.035em; line-height: 1.08; margin: 8px 0 14px; }
-.nf p { color: var(--ink-2); font-size: 1.1rem; margin: 0 0 28px; }
-.nf .code-404 { font: 800 0.9rem/1 var(--f-mono); color: var(--brand); letter-spacing: 0.2em; }
+.nf { min-height: 100vh; display: grid; place-items: center; padding: 40px 0; }
+.nf-sheet { position: relative; max-width: 680px; margin: 0 auto; padding: 46px 44px 44px; text-align: center; background: var(--paper-hi); border: 1px solid var(--rule-2); box-shadow: var(--shadow-lift); transform: rotate(-0.6deg); }
+.nf-art { display: block; width: min(440px, 100%); height: auto; margin: 0 auto 6px; }
+.nf h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; font-weight: 600; margin: 4px 0 12px; }
+.nf p { color: var(--ink-2); font-size: 1.08rem; margin: 0 0 26px; }
+.nf .code-404 { font: italic 500 1.1rem/1 var(--f-display); color: var(--rust); margin: 0; }
+:root { color-scheme: only light !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: only dark !important; } }
+:root[data-theme="light"], :root.light { color-scheme: only light !important; }
+:root[data-theme="dark"], :root.dark { color-scheme: only dark !important; }
 </style>
 </head>
 <body>
 ${defs}
 <main class="nf">
-  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="container nf-inner">
-    <svg class="nf-art" viewBox="0 0 440 260" width="440" height="260" role="img" aria-label="A tern looking at a broken stack of lines">
-      <circle cx="330" cy="70" r="90" fill="url(#tg-glow)"/>
-      <circle cx="330" cy="70" r="40" fill="url(#tg-sun)"/>
-      <rect x="40" y="168" width="200" height="16" rx="8" fill="url(#tg-bar)"/>
-      <rect x="60" y="194" width="140" height="16" rx="8" fill="url(#tg-bar2)" opacity=".9"/>
-      <rect x="214" y="200" width="70" height="16" rx="8" fill="url(#tg-bar2)" opacity=".9" transform="rotate(14 249 208)"/>
-      <rect x="40" y="220" width="250" height="16" rx="8" fill="url(#tg-bar)" opacity=".75"/>
-      <rect x="300" y="226" width="90" height="16" rx="8" fill="url(#tg-bar)" opacity=".45"/>
-      <g transform="translate(250 120)"><rect width="150" height="44" rx="14" fill="url(#tg-card)" stroke="var(--a-stroke)"/><text x="18" y="28" class="svg-file">app.js:?:?</text></g>
-      <use href="#tern" x="70" y="30" width="230" height="134"/>
-      <g font-family="var(--f-display)" font-weight="800" fill="var(--a-beak1)"><text x="300" y="44" font-size="34">?</text><text x="324" y="24" font-size="22" opacity=".7">?</text></g>
-    </svg>
-    <p class="code-404">404</p>
-    <h1>${esc(t.nf.title)}</h1>
-    <p>${esc(t.nf.text)}</p>
-    <a class="btn btn-primary btn-lg" href="${base}">${icon('arrow-right')}${esc(t.nf.home)}</a>
+  <div class="container">
+    <div class="nf-sheet">
+      <span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>
+      <svg class="nf-art" viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="An empty specimen card with a pin, and the tern flying away from it">
+        <g filter="url(#wash)"><rect x="60" y="120" width="170" height="100" fill="var(--wash-sand)" opacity=".7"/></g>
+        <g fill="none" stroke="var(--pen)" stroke-linecap="round" filter="url(#rough)">
+          <rect x="60" y="120" width="170" height="100" stroke-width="1.8"/>
+          <path d="M76 196 L 214 196 M76 206 L 170 206" stroke-width="1" opacity=".6"/>
+          <path class="draw" d="M150 128 C 200 90, 230 120, 270 90 C 300 68, 290 40, 320 40" stroke="var(--rust)" stroke-width="1.8" stroke-dasharray="5 6"/>
+        </g>
+        <use href="#pin" x="136" y="110" width="22" height="28"/>
+        <text x="145" y="176" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="40" fill="var(--pen-soft)">?</text>
+        <use href="#tern-sketch" x="250" y="0" width="190" height="121"/>
+      </svg>
+      <p class="code-404">Plate 404</p>
+      <h1>${esc(t.nf.title)}</h1>
+      <p>${esc(t.nf.text)}</p>
+      <a class="btn btn-brass" href="${base}">${icon('arrow-right')}${esc(t.nf.home)}</a>
+    </div>
   </div>
 </main>
 </body>
