@@ -80,8 +80,19 @@ function gutter(input) {
   return s;
 }
 
-function hiEditor(input) {
-  return highlightStack(input || '') + '\n';
+// Highlights the sample, and marks the line of the specimen card under the pointer.
+function hiEditor(input, runtime, hover) {
+  const text = input || '';
+  if (hover === undefined || hover < 0) return highlightStack(text) + '\n';
+  const frame = result(text, runtime).frames[hover];
+  const lines = text.split('\n');
+  const at = frame ? lines.indexOf(frame.raw) : -1;
+  return lines.map((line, i) => (i === at ? '<span class="hl-line">' + highlightStack(line) + '</span>' : highlightStack(line))).join('\n') + '\n';
+}
+
+// A small, stable tilt for each pinned card, so the table looks hand arranged.
+function tilt(i) {
+  return [-1.2, 0.8, -0.4, 1.1, -0.9, 0.5][i % 6];
 }
 
 function syncScroll(e) {
@@ -120,6 +131,7 @@ function heroFrames(k) {
 function heroPick(h, i) {
   h.k = i;
   h.auto = false;
+  h.stamp++;
 }
 
 function heroStart(h) {
@@ -302,7 +314,7 @@ V.data({
   heroSamples: DATA.heroSamples,
   runtimes: DATA.runtimes,
   printers: DATA.printers,
-  result, flags, shortLoc, originText, hiJson, hiFormat, demoFormat, lineCount, gutter, hiEditor, syncScroll, captureHere,
+  result, flags, tilt, shortLoc, originText, hiJson, hiFormat, demoFormat, lineCount, gutter, hiEditor, syncScroll, captureHere,
   hiStack: highlightStack, heroFrames, heroPick, heroStart,
   copy, radioKey, tabKey, faqToggle, lbToggle, lbKey, pick, langKey, navKey, rememberLang,
 });
@@ -317,7 +329,7 @@ function currentTheme() {
 }
 function syncThemeUi() {
   const t = currentTheme();
-  themeMeta.setAttribute('content', t === 'dark' ? '#070d18' : '#f6f8fc');
+  themeMeta.setAttribute('content', t === 'dark' ? '#14110e' : '#f3ead7');
   for (const b of document.querySelectorAll('[data-theme-toggle]')) b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
 }
 for (const b of document.querySelectorAll('[data-theme-toggle]')) {
@@ -376,6 +388,22 @@ if ('IntersectionObserver' in window && !reduced.matches) {
   document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
 }
 
+// The night archive is lit by a desk lamp that follows the pointer.
+if (!reduced.matches && matchMedia('(pointer: fine)').matches) {
+  let frame = 0;
+  addEventListener(
+    'pointermove',
+    (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        root.style.setProperty('--lx', e.clientX + 'px');
+        root.style.setProperty('--ly', e.clientY + 'px');
+      });
+    },
+    { passive: true },
+  );
+}
 const visual = document.querySelector('[data-parallax]');
 if (visual && !reduced.matches && matchMedia('(pointer: fine)').matches) {
   const hero = visual.closest('.hero');
