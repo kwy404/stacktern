@@ -1,18 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
-  <title id="t">stacktern logo: a tern flying over stacked lines</title>
-  <rect width="64" height="64" rx="14" fill="#0b1726"/>
-  <rect x="11" y="42" width="40" height="4" rx="2" fill="#ff7a59"/>
-  <g fill="#2ec4b6">
-    <rect x="11" y="49" width="29" height="4" rx="2"/>
-    <rect x="11" y="56" width="19" height="4" rx="2"/>
-  </g>
-  <g fill="#f4f7fb">
-    <polygon points="18,27.5 3,19 12.5,27.6 4,34 19,30"/>
-    <polygon points="29,26.5 37,24.4 43,31 49,36.5 38.5,32"/>
-    <polygon points="17,27.5 30,24 41,20.5 44.5,19.6 46,23 39,25.6 19,30"/>
-    <polygon points="25,25.8 35,23.2 34,14.5 21,3.5 26.5,15"/>
-    <circle cx="44.6" cy="21" r="3.3"/>
-  </g>
-  <path d="M41.3 21 a3.3 3.3 0 0 1 6.6 0 l-1.4 0.2 z" fill="#0b1726"/>
-  <polygon points="47.2,19.8 57.5,21.6 47.2,22.6" fill="#ff7a59"/>
+  <title id="t">stacktern logo: a tern stamped over two ruled lines</title>
+  <rect width="64" height="64" rx="12" fill="#f3ead7"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#1f2a44" stroke-width="2.6"/>
+  <circle cx="32" cy="32" r="22.5" fill="none" stroke="#1f2a44" stroke-width="1" opacity=".55"/>
+  <path d="M11 36 C 20 32, 29 29.5, 37 30.8 C 41 31.4, 43.6 33.3, 45 35.3 C 42.4 38.1, 36 39.4, 28 39.1 C 21.4 38.9, 15 37.8, 11 36 Z" fill="#1f2a44"/>
+  <path d="M36 32 C 33.4 24, 28 18.6, 16 13.4 C 24 20, 28 25.3, 29.4 32 Z" fill="#1f2a44"/>
+  <path d="M45 34.6 L 54.4 36.6 L 45 37.8 Z" fill="#b4432a"/>
+  <path d="M11 36 L 5.6 29.4 M11 36.6 L 5.6 42.6" stroke="#1f2a44" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M17.4 48 L 46.6 48 M21.4 52.6 L 41.4 52.6" stroke="#b4432a" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/stacktern"><img src="https://img.shields.io/npm/v/stacktern?color=2ec4b6&label=npm" alt="npm version"></a>
-  <a href="https://bundlephobia.com/package/stacktern"><img src="https://img.shields.io/bundlephobia/minzip/stacktern?color=2ec4b6&label=min%2Bgzip" alt="bundle size"></a>
+  <a href="https://www.npmjs.com/package/stacktern"><img src="https://img.shields.io/npm/v/stacktern?color=b4432a&label=npm" alt="npm version"></a>
+  <a href="https://bundlephobia.com/package/stacktern"><img src="https://img.shields.io/bundlephobia/minzip/stacktern?color=b4432a&label=min%2Bgzip" alt="bundle size"></a>
   <a href="https://github.com/kwy404/stacktern/actions/workflows/ci.yml"><img src="https://github.com/kwy404/stacktern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff7a59" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2a44" alt="MIT license"></a>
 </p>
 
 **stacktern** is a JavaScript stack trace parser: it turns `error.stack` strings into structured frames. It reads the V8 format (Node, Chrome, Deno, Edge, and Bun, which prints V8 style lines), SpiderMonkey (Firefox) and JavaScriptCore (Safari), including async frames, eval and `new Function` chains, constructors, native frames, WebAssembly, Windows and UNC paths, `file://`, `node:`, `webpack://`, `blob:` and `data:` URLs, ports and query strings, and function names or paths that contain parentheses and spaces. It prints frames back in any engine's style and maps them through source maps (version 3, index maps included). No dependencies, 4.6 kB min+gzip for everything, 2.3 kB if you only import `parse`.
