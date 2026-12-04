@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> &middot; <a href="README.pt.md">Português (Brasil)</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+  <b>English</b> &middot; <a href="i18n/README.pt.md">Português (Brasil)</a> &middot; <a href="i18n/README.es.md">Español</a> &middot; <a href="i18n/README.ja.md">日本語</a>
 </p>
 
 <p align="center">

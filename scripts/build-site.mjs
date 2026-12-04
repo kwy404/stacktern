@@ -13,7 +13,7 @@ const SITE = 'https://kwy404.github.io/stacktern/';
 const LANGS = ['en', 'pt', 'es', 'ja'];
 const LANG_NAMES = { en: 'English', pt: 'Português', es: 'Español', ja: '日本語' };
 const HTML_LANG = { en: 'en', pt: 'pt-BR', es: 'es', ja: 'ja' };
-const README = { en: 'README.md', pt: 'README.pt.md', es: 'README.es.md', ja: 'README.ja.md' };
+const README = { en: 'README.md', pt: 'i18n/README.pt.md', es: 'i18n/README.es.md', ja: 'i18n/README.ja.md' };
 const LASTMOD = process.env.SITE_LASTMOD || new Date().toISOString().slice(0, 10);
 
 const template = read('site/template.html');

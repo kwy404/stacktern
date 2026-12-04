@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="stacktern: analiza cualquier stack trace de JavaScript, de cualquier runtime" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="stacktern: analiza cualquier stack trace de JavaScript, de cualquier runtime" width="880">
   </picture>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.pt.md">Português (Brasil)</a> &middot; <b>Español</b> &middot; <a href="README.ja.md">日本語</a>
+  <a href="../README.md">English</a> &middot; <a href="README.pt.md">Português (Brasil)</a> &middot; <b>Español</b> &middot; <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/stacktern"><img src="https://img.shields.io/npm/v/stacktern?color=b4432a&label=npm" alt="versión en npm"></a>
   <a href="https://bundlephobia.com/package/stacktern"><img src="https://img.shields.io/bundlephobia/minzip/stacktern?color=b4432a&label=min%2Bgzip" alt="tamaño del bundle"></a>
   <a href="https://github.com/kwy404/stacktern/actions/workflows/ci.yml"><img src="https://github.com/kwy404/stacktern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2a44" alt="licencia MIT"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2a44" alt="licencia MIT"></a>
 </p>
 
 **stacktern** convierte cadenas de `error.stack` en frames estructurados. Lee el formato de V8 (Node, Chrome, Deno, Edge y Bun, que imprime líneas al estilo V8), de SpiderMonkey (Firefox) y de JavaScriptCore (Safari), incluidos frames asíncronos, cadenas de eval y `new Function`, constructores, frames nativos, WebAssembly, rutas de Windows y UNC, URLs `file://`, `node:`, `webpack://`, `blob:` y `data:`, puertos y query strings, y nombres de función o rutas que contienen paréntesis y espacios. También vuelve a imprimir los frames con el estilo de cualquier motor y los mapea a través de source maps (versión 3, index maps incluidos). Sin dependencias, 4.6 kB min+gzip para todo, 2.3 kB si solo importas `parse`.
@@ -233,4 +233,4 @@ El [sitio web](https://kwy404.github.io/stacktern/) tiene un playground en vivo:
 
 ## Licencia
 
-[MIT](LICENSE). Creado por [Alexandre Kohler](https://github.com/kwy404).
+[MIT](../LICENSE). Creado por [Alexandre Kohler](https://github.com/kwy404).

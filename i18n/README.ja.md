@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="stacktern: あらゆるランタイムの JavaScript スタックトレースを解析" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="stacktern: あらゆるランタイムの JavaScript スタックトレースを解析" width="880">
   </picture>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.pt.md">Português (Brasil)</a> &middot; <a href="README.es.md">Español</a> &middot; <b>日本語</b>
+  <a href="../README.md">English</a> &middot; <a href="README.pt.md">Português (Brasil)</a> &middot; <a href="README.es.md">Español</a> &middot; <b>日本語</b>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/stacktern"><img src="https://img.shields.io/npm/v/stacktern?color=b4432a&label=npm" alt="npm のバージョン"></a>
   <a href="https://bundlephobia.com/package/stacktern"><img src="https://img.shields.io/bundlephobia/minzip/stacktern?color=b4432a&label=min%2Bgzip" alt="バンドルサイズ"></a>
   <a href="https://github.com/kwy404/stacktern/actions/workflows/ci.yml"><img src="https://github.com/kwy404/stacktern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2a44" alt="MIT ライセンス"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2a44" alt="MIT ライセンス"></a>
 </p>
 
 **stacktern** は `error.stack` の文字列を構造化されたフレームに変換します。V8 形式 (Node、Chrome、Deno、Edge、そして V8 スタイルの行を出力する Bun)、SpiderMonkey (Firefox)、JavaScriptCore (Safari) に対応し、非同期フレーム、eval や `new Function` のチェーン、コンストラクタ、ネイティブフレーム、WebAssembly、Windows パスと UNC パス、`file://`、`node:`、`webpack://`、`blob:`、`data:` の URL、ポート番号やクエリ文字列、さらに括弧や空白を含む関数名やパスも読み取ります。フレームを任意のエンジンの形式で出力し直すことも、ソースマップ (バージョン 3、インデックスマップを含む) を通してマッピングすることもできます。依存関係はゼロで、すべて含めて 4.6 kB min+gzip、`parse` だけをインポートするなら 2.3 kB です。
@@ -233,4 +233,4 @@ const frames = mapFrames(parse(error), createSourceMapResolver(map, { match: '/a
 
 ## ライセンス
 
-[MIT](LICENSE)。作者は [Alexandre Kohler](https://github.com/kwy404) です。
+[MIT](../LICENSE)。作者は [Alexandre Kohler](https://github.com/kwy404) です。
