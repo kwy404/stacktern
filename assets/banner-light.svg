@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t">
+  <title id="t">stacktern: Parse any JavaScript stack trace, from any runtime.</title>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3e9f2" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.22" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#2ec4b6" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#ff7a59" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#f7f9fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#f7f9fc" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#f7f9fc" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f7f9fc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="#f7f9fc"/>
+  <rect width="1280" height="400" fill="url(#g)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#d3dce8">
+    <text x="1240" y="70" text-anchor="end">TypeError: Cannot read properties of undefined</text>
+    <text x="1240" y="104" text-anchor="end">    at render (webpack://app/./src/App.jsx:41:19)</text>
+    <text x="1240" y="138" text-anchor="end">    at async load (file:///srv/api.mjs:12:5)</text>
+    <text x="1240" y="172" text-anchor="end">load@https://example.com/js/app.js:10:11</text>
+    <text x="1240" y="206" text-anchor="end">async*handler@https://example.com/js/app.js:14:9</text>
+    <text x="1240" y="240" text-anchor="end">global code@https://example.com/app.js:9:12</text>
+    <text x="1240" y="274" text-anchor="end">    at eval (eval at run (/a.js:4:18), &lt;anonymous&gt;:1:7)</text>
+    <text x="1240" y="308" text-anchor="end">    at new Store (C:\app\store.js:14:9)</text>
+  </g>
+  <rect width="1280" height="400" fill="url(#fade)"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+  <svg x="90" y="100" width="200" height="200" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#0b1726"/>
+    <rect x="11" y="42" width="40" height="4" rx="2" fill="#ff7a59"/>
+    <g fill="#2ec4b6">
+    <rect x="11" y="49" width="29" height="4" rx="2"/>
+    <rect x="11" y="56" width="19" height="4" rx="2"/>
+    </g>
+    <g fill="#f4f7fb">
+    <polygon points="18,27.5 3,19 12.5,27.6 4,34 19,30"/>
+    <polygon points="29,26.5 37,24.4 43,31 49,36.5 38.5,32"/>
+    <polygon points="17,27.5 30,24 41,20.5 44.5,19.6 46,23 39,25.6 19,30"/>
+    <polygon points="25,25.8 35,23.2 34,14.5 21,3.5 26.5,15"/>
+    <circle cx="44.6" cy="21" r="3.3"/>
+    </g>
+    <path d="M41.3 21 a3.3 3.3 0 0 1 6.6 0 l-1.4 0.2 z" fill="#0b1726"/>
+    <polygon points="47.2,19.8 57.5,21.6 47.2,22.6" fill="#ff7a59"/>
+  </svg>
+  <text x="334" y="194" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2" fill="#0b1726">stacktern</text>
+  <text x="336" y="254" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" fill="#475569">Parse any JavaScript stack trace, from any runtime.</text>
+</svg>
