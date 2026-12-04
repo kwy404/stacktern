@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t.meta.title}}</title>
+<meta name="description" content="{{t.meta.description}}">
+<meta name="theme-color" content="#0b1726">
+<link rel="canonical" href="{{url}}">
+{{x.alternates}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="stacktern">
+<meta property="og:title" content="{{t.meta.title}}">
+<meta property="og:description" content="{{t.meta.description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{{t.meta.ogAlt}}">
+<meta property="og:locale" content="{{t.meta.locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{t.meta.title}}">
+<meta name="twitter:description" content="{{t.meta.description}}">
+<meta name="twitter:image" content="{{site}}og.png">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('stacktern-theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+  {{x.redirect}}
+  d.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{x.fonts}}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<style>
+{{x.css}}
+</style>
+<script type="application/ld+json">{{x.jsonld}}</script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.core.min.js" defer></script>
+<script type="module">
+{{x.script}}
+</script>
+</head>
+<body>
+{{x.defs}}
+<a class="skip" href="#main">{{t.ui.skip}}</a>
+
+<header class="site-header" id="top" v-data="{ nav: { menu: false, lang: false, active: {{x.langIndex}} } }" @keydown="navKey($event, nav)">
+  <div class="container header-row">
+    <a class="brand" href="{{home}}" aria-label="stacktern">
+      <img src="{{base}}favicon.svg" alt="" width="30" height="30">
+      <span>stacktern</span>
+    </a>
+    <nav class="nav-links" aria-label="{{t.ui.mainNav}}">
+      <a href="#playground">{{t.nav.playground}}</a>
+      <a href="#features">{{t.nav.features}}</a>
+      <a href="#benchmarks">{{t.nav.bench}}</a>
+      <a href="#faq">{{t.nav.faq}}</a>
+      <a href="https://github.com/kwy404/stacktern#readme">{{t.nav.docs}}</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" @outside="nav.lang = false">
+        <button class="icon-btn lang-btn" type="button" aria-haspopup="true" :aria-expanded="nav.lang ? 'true' : 'false'" aria-controls="lang-list" @click="nav.lang = !nav.lang" @keydown="langKey($event, nav)">
+          {{i.globe}}<span class="lang-code">{{t.meta.short}}</span>{{i.chevron-down}}
+          <span class="sr-only">{{t.ui.language}}</span>
+        </button>
+        <ul class="popover lang-list" id="lang-list" v-show="nav.lang" @keydown="langKey($event, nav)">
+{{x.langLinks}}
+        </ul>
+      </div>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="{{t.ui.theme}}" title="{{t.ui.theme}}">
+        <span class="sun">{{i.sun}}</span><span class="moon">{{i.moon}}</span>
+      </button>
+      <a class="btn btn-ghost gh-btn" href="https://github.com/kwy404/stacktern">{{i.brand-github}}<span>GitHub</span></a>
+      <button class="icon-btn menu-btn" type="button" :aria-expanded="nav.menu ? 'true' : 'false'" aria-controls="mobile-nav" @click="nav.menu = !nav.menu">
+        <span v-show="!nav.menu">{{i.menu}}</span><span v-show="nav.menu">{{i.x}}</span><span class="sr-only">{{t.ui.menu}}</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav container" id="mobile-nav" v-show="nav.menu" aria-label="{{t.ui.mainNav}}" @click="nav.menu = false">
+    <a href="#playground">{{t.nav.playground}}</a>
+    <a href="#features">{{t.nav.features}}</a>
+    <a href="#benchmarks">{{t.nav.bench}}</a>
+    <a href="#faq">{{t.nav.faq}}</a>
+    <a href="https://github.com/kwy404/stacktern#readme">{{t.nav.docs}}</a>
+    <a href="https://github.com/kwy404/stacktern">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <a class="eyebrow-pill reveal" href="https://github.com/kwy404/stacktern/blob/main/CHANGELOG.md">
+        <span class="pill-dot">{{i.sparkles}}</span>{{t.hero.eyebrow}}{{i.chevron-right}}
+      </a>
+      <h1 id="hero-title" class="display reveal">{{h.hero.title}}</h1>
+      <p class="lead reveal">{{t.hero.lead}}</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary btn-lg" href="#playground">{{i.play}}{{t.hero.cta1}}</a>
+        <a class="btn btn-glass btn-lg" href="https://github.com/kwy404/stacktern#readme">{{i.book}}{{t.hero.cta2}}</a>
+      </div>
+      <div class="install reveal" v-data="{ c: { done: false } }">
+        <span class="install-prompt" aria-hidden="true">$</span>
+        <code>npm i stacktern</code>
+        <button type="button" class="copy-btn" @click="copy('npm i stacktern', c)" :aria-label="c.done ? T.copied : T.copy">
+          <span v-show="!c.done">{{i.copy}}</span><span v-show="c.done" class="ok">{{i.check}}</span>
+          <span class="copy-label" aria-hidden="true">{ c.done ? T.copied : T.copy }</span>
+        </button>
+        <span class="sr-only" aria-live="polite">{ c.done ? T.copied : '' }</span>
+      </div>
+      <ul class="hero-facts reveal">
+        <li>{{i.package}}<span>{{t.hero.fact1}}</span></li>
+        <li>{{i.zap}}<span>{{t.hero.fact2}}</span></li>
+        <li>{{i.shield-check}}<span>{{t.hero.fact3}}</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" data-parallax v-data="{ h: { k: 0, auto: true } }" v-init="heroStart(h)">
+      <div class="beam" aria-hidden="true"></div>
+      <svg class="hero-scene" viewBox="0 0 600 560" aria-hidden="true" focusable="false">
+        <circle cx="470" cy="112" r="150" fill="url(#tg-glow)"/>
+        <circle class="sun" cx="470" cy="112" r="64" fill="url(#tg-sun)"/>
+        <g class="cloud c1" opacity=".9"><rect x="40" y="70" width="120" height="16" rx="8" fill="var(--a-cloud)"/><rect x="70" y="56" width="70" height="16" rx="8" fill="var(--a-cloud)"/></g>
+        <g class="cloud c2" opacity=".7"><rect x="380" y="214" width="100" height="12" rx="6" fill="var(--a-cloud)"/><rect x="404" y="202" width="52" height="12" rx="6" fill="var(--a-cloud)"/></g>
+        <g class="waves">
+          <g class="w w1"><rect x="10" y="452" width="250" height="14" rx="7" fill="url(#tg-bar)" opacity=".55"/><rect x="276" y="452" width="120" height="14" rx="7" fill="url(#tg-bar2)" opacity=".55"/><rect x="410" y="452" width="170" height="14" rx="7" fill="url(#tg-bar)" opacity=".45"/></g>
+          <g class="w w2"><rect x="40" y="476" width="150" height="14" rx="7" fill="url(#tg-bar2)" opacity=".7"/><rect x="204" y="476" width="230" height="14" rx="7" fill="url(#tg-bar)" opacity=".7"/><rect x="448" y="476" width="110" height="14" rx="7" fill="url(#tg-bar2)" opacity=".6"/></g>
+          <g class="w w3"><rect x="0" y="500" width="300" height="14" rx="7" fill="url(#tg-bar)" opacity=".85"/><rect x="316" y="500" width="90" height="14" rx="7" fill="url(#tg-bar2)" opacity=".85"/><rect x="420" y="500" width="180" height="14" rx="7" fill="url(#tg-bar)" opacity=".8"/></g>
+          <g class="w w4"><rect x="20" y="524" width="200" height="14" rx="7" fill="url(#tg-bar2)"/><rect x="234" y="524" width="260" height="14" rx="7" fill="url(#tg-bar)"/><rect x="508" y="524" width="80" height="14" rx="7" fill="url(#tg-bar2)"/></g>
+        </g>
+        <g class="sparks" fill="var(--a-spark)">
+          <circle cx="90" cy="180" r="3"/><circle cx="560" cy="300" r="2.5"/><circle cx="330" cy="40" r="2"/><circle cx="30" cy="360" r="2.5"/><circle cx="520" cy="420" r="3"/>
+          <path d="M250 110 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/><path d="M560 200 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/>
+        </g>
+      </svg>
+
+      <div class="win win-3d">
+        <div class="win-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="win-tabs" role="tablist" aria-label="{{t.hero.windowTabs}}">
+            <button type="button" v-for="(s, i) in heroSamples" :key="s.id" role="tab" :id="'ht-' + i" aria-controls="hero-panel" :aria-selected="h.k === i ? 'true' : 'false'" :tabindex="h.k === i ? 0 : -1" @click="heroPick(h, i)" @keydown="tabKey($event)">{ s.label }</button>
+          </div>
+        </div>
+        <div class="win-body" id="hero-panel" role="tabpanel" :aria-labelledby="'ht-' + h.k">
+          <div class="win-file">{{i.file-code}}<span>error.stack</span><span class="engine-tag">{ heroSamples[h.k].engine }</span></div>
+          <pre class="code-pre hero-pre"><code v-html="hiStack(heroSamples[h.k].stack)"></code></pre>
+        </div>
+      </div>
+
+      <div class="frames-card">
+        <div class="fc-head">
+          <span class="fc-icon">{{i.list}}</span>
+          <code><span class="tk-fn">parse</span>(error.stack)</code>
+          <span class="fc-count">{ heroFrames(h.k).length } {{t.ui.frames}}</span>
+        </div>
+        <ol class="fc-list">
+          <li v-for="(f, i) in heroFrames(h.k)" :key="h.k + '-' + i">
+            <span class="fc-n">{ i + 1 }</span>
+            <span class="fc-main">
+              <span class="fc-fn">{ f.functionName || T.anonymous }</span>
+              <span class="fc-loc">{ shortLoc(f) }</span>
+            </span>
+            <span class="fc-flags"><span v-for="g in flags(f)" :key="g" :class="'flag flag-' + g">{ g }</span></span>
+          </li>
+        </ol>
+      </div>
+
+      <svg class="tern-fly" viewBox="0 0 240 140" aria-hidden="true" focusable="false"><use href="#tern"/></svg>
+      <div class="float-chip chip-a" aria-hidden="true">{{i.circle-check}}<code>isAsync: true</code></div>
+      <div class="float-chip chip-b" aria-hidden="true">{{i.map-pin}}<code>src/app.ts:42:7</code></div>
+    </div>
+  </div>
+
+  <div class="container engines reveal" aria-label="{{t.engines.label}}">
+    <p class="engines-label">{{t.engines.label}}</p>
+    <ul class="engine-list">
+{{x.engines}}
+    </ul>
+  </div>
+</section>
+
+<section class="section band-a" id="playground" aria-labelledby="pg-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{{i.terminal}}{{t.pg.eyebrow}}</p>
+      <h2 id="pg-title">{{t.pg.title}}</h2>
+      <p class="section-lead">{{t.pg.lead}}</p>
+    </header>
+
+    <div class="playground win reveal" v-data="{ p: { input: samples[0].stack, sample: 0, rt: 'auto', view: 'frames', out: 'v8', open: false, active: 0, captured: false } }">
+      <div class="win-bar pg-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="pg-controls">
+          <div class="listbox" @outside="p.open = false">
+            <span class="ctl-label" id="sample-label">{{t.pg.sample}}</span>
+            <button type="button" class="lb-btn" id="sample-btn" aria-haspopup="listbox" :aria-expanded="p.open ? 'true' : 'false'" aria-labelledby="sample-label sample-btn" aria-controls="sample-list" @click="lbToggle(p)" @keydown="lbKey($event, p)">
+              <span class="lb-engine">{ samples[p.sample].engine }</span>
+              <span class="lb-value">{ samples[p.sample].label }</span>
+              {{i.chevron-down}}
+            </button>
+            <ul class="popover lb-list scroll" id="sample-list" role="listbox" tabindex="-1" aria-labelledby="sample-label" v-show="p.open" :aria-activedescendant="'opt-' + p.active" @keydown="lbKey($event, p)">
+              <li v-for="(s, i) in samples" :key="s.id" :id="'opt-' + i" role="option" :aria-selected="p.sample === i ? 'true' : 'false'" :class="{ active: p.active === i }" @click="pick(p, i)" @mousemove="p.active = i">
+                <span class="opt-engine">{ s.engine }</span><span class="opt-label">{ s.label }</span><span class="opt-src">{ s.source }</span>
+                <span class="opt-check" v-show="p.sample === i">{{i.check}}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="{{t.pg.parseAs}}">
+            <span class="ctl-label" aria-hidden="true">{{t.pg.parseAs}}</span>
+            <div class="seg-track">
+              <button type="button" v-for="r in runtimes" :key="r.id" role="radio" :aria-checked="p.rt === r.id ? 'true' : 'false'" :tabindex="p.rt === r.id ? 0 : -1" @click="p.rt = r.id" @keydown="radioKey($event)">{ r.label }</button>
+            </div>
+          </div>
+        </div>
+        <div class="pg-actions">
+          <button type="button" class="btn btn-soft btn-sm" @click="captureHere(p)">{{i.bug}}<span>{{t.pg.capture}}</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="p.input = ''">{{i.refresh}}<span>{{t.pg.clear}}</span></button>
+        </div>
+      </div>
+
+      <div class="pg-grid">
+        <div class="editor-wrap">
+          <div class="pane-title">{{i.file-code}}<span>{{t.pg.input}}</span><span class="muted">{ lineCount(p.input) } {{t.pg.lines}}</span></div>
+          <div class="editor">
+            <pre class="ed-gutter" aria-hidden="true" v-html="gutter(p.input)"></pre>
+            <div class="ed-main">
+              <pre class="ed-hl code-pre" aria-hidden="true"><code v-html="hiEditor(p.input)"></code></pre>
+              <textarea class="ed-input scroll" v-model="p.input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="{{t.pg.input}}" @scroll="syncScroll($event)" placeholder="{{t.pg.placeholder}}"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-wrap">
+          <div class="out-head">
+            <div class="tabs" role="tablist" aria-label="{{t.pg.output}}">
+              <button type="button" role="tab" id="ot-frames" aria-controls="op-main" :aria-selected="p.view === 'frames' ? 'true' : 'false'" :tabindex="p.view === 'frames' ? 0 : -1" @click="p.view = 'frames'" @keydown="tabKey($event)">{{i.table}}{{t.pg.tabFrames}}</button>
+              <button type="button" role="tab" id="ot-json" aria-controls="op-main" :aria-selected="p.view === 'json' ? 'true' : 'false'" :tabindex="p.view === 'json' ? 0 : -1" @click="p.view = 'json'" @keydown="tabKey($event)">{{i.braces}}JSON</button>
+              <button type="button" role="tab" id="ot-format" aria-controls="op-main" :aria-selected="p.view === 'format' ? 'true' : 'false'" :tabindex="p.view === 'format' ? 0 : -1" @click="p.view = 'format'" @keydown="tabKey($event)">{{i.refresh}}{{t.pg.tabFormat}}</button>
+            </div>
+            <p class="out-stat" aria-live="polite"><span class="stat-dot"></span><span>{ result(p.input, p.rt).frames.length } {{t.ui.frames}}<span class="muted">, { result(p.input, p.rt).ms } ms</span></span></p>
+          </div>
+
+          <div class="out-body scroll" id="op-main" role="tabpanel" tabindex="0" :aria-labelledby="'ot-' + p.view">
+            <div v-show="result(p.input, p.rt).frames.length === 0" class="empty">
+              {{x.emptyArt}}
+              <p class="empty-title">{{t.pg.emptyTitle}}</p>
+              <p class="muted">{{t.pg.emptyText}}</p>
+            </div>
+            <div v-show="p.view === 'frames' && result(p.input, p.rt).frames.length > 0">
+              <table class="frames">
+                <thead><tr><th scope="col">#</th><th scope="col">{{t.pg.colFn}}</th><th scope="col">{{t.pg.colLoc}}</th><th scope="col" class="num">{{t.pg.colLine}}</th><th scope="col" class="num">{{t.pg.colCol}}</th><th scope="col">{{t.pg.colFlags}}</th></tr></thead>
+                <tbody>
+                  <tr v-for="(f, i) in result(p.input, p.rt).frames" :key="i + f.raw">
+                    <td class="muted">{ i + 1 }</td>
+                    <td class="fn" :class="{ muted: !f.functionName }">{ f.functionName || T.anonymous }</td>
+                    <td class="loc"><span class="loc-text">{ f.fileName || '' }</span><span v-show="f.evalOrigin" class="origin">{{t.pg.evalFrom}} { originText(f) }</span></td>
+                    <td class="num">{ f.lineNumber === null ? '' : f.lineNumber }</td>
+                    <td class="num">{ f.columnNumber === null ? '' : f.columnNumber }</td>
+                    <td><span class="flags"><span v-for="g in flags(f)" :key="g" :class="'flag flag-' + g">{ g }</span></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <pre v-show="p.view === 'json' && result(p.input, p.rt).frames.length > 0" class="code-pre out-pre"><code v-html="hiJson(p.input, p.rt)"></code></pre>
+            <div v-show="p.view === 'format' && result(p.input, p.rt).frames.length > 0">
+              <div class="seg seg-sm" role="radiogroup" aria-label="{{t.pg.printAs}}">
+                <span class="ctl-label" aria-hidden="true">{{t.pg.printAs}}</span>
+                <div class="seg-track">
+                  <button type="button" v-for="r in printers" :key="r.id" role="radio" :aria-checked="p.out === r.id ? 'true' : 'false'" :tabindex="p.out === r.id ? 0 : -1" @click="p.out = r.id" @keydown="radioKey($event)">{ r.label }</button>
+                </div>
+              </div>
+              <pre class="code-pre out-pre"><code v-html="hiFormat(p.input, p.rt, p.out)"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="pg-note">{{i.shield-check}}<span>{{t.pg.note}}</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-b" id="features" aria-labelledby="ft-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{{i.layers}}{{t.ft.eyebrow}}</p>
+      <h2 id="ft-title">{{t.ft.title}}</h2>
+      <p class="section-lead">{{t.ft.lead}}</p>
+    </header>
+    <div class="bento">
+      <article class="card bento-a reveal">
+        <div class="tile tile-teal">{{i.globe}}</div>
+        <h3>{{t.ft.f1.title}}</h3>
+        <p>{{t.ft.f1.text}}</p>
+        <div class="converge" aria-hidden="true">
+          <div class="cv-lines">
+            <code><b>V8</b>at load (app.js:12:5)</code>
+            <code><b>SM</b>load@app.js:12:5</code>
+            <code><b>JSC</b>load@app.js:12:5</code>
+          </div>
+          <svg class="cv-arrows" viewBox="0 0 80 120"><path d="M2 20 C 40 20, 40 60, 78 60 M2 60 L 78 60 M2 100 C 40 100, 40 60, 78 60" fill="none" stroke="url(#tg-bar)" stroke-width="2.5" stroke-linecap="round" class="flow"/></svg>
+          <pre class="cv-out"><code><span class="tk-prop">functionName</span>: <span class="tk-str">'load'</span>
+<span class="tk-prop">fileName</span>: <span class="tk-str">'app.js'</span>
+<span class="tk-prop">lineNumber</span>: <span class="tk-num">12</span>
+<span class="tk-prop">columnNumber</span>: <span class="tk-num">5</span></code></pre>
+        </div>
+      </article>
+
+      <article class="card bento-b reveal">
+        <div class="tile tile-coral">{{i.git-branch}}</div>
+        <h3>{{t.ft.f2.title}}</h3>
+        <p>{{t.ft.f2.text}}</p>
+        <svg class="mini-art" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="150" height="30" rx="9" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
+          <circle cx="24" cy="25" r="5" fill="var(--a-beak1)"/><rect x="36" y="21" width="96" height="8" rx="4" fill="var(--a-line)"/>
+          <path d="M40 40 C 40 60, 60 64, 90 64" fill="none" stroke="var(--a-beak1)" stroke-width="2" stroke-dasharray="4 4" class="flow"/>
+          <rect x="90" y="50" width="150" height="30" rx="9" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
+          <circle cx="106" cy="65" r="5" fill="var(--a-bar1)"/><rect x="118" y="61" width="80" height="8" rx="4" fill="var(--a-line)"/>
+          <path d="M122 80 C 122 100, 142 104, 172 104" fill="none" stroke="var(--a-bar1)" stroke-width="2" stroke-dasharray="4 4" class="flow"/>
+          <rect x="172" y="90" width="140" height="30" rx="9" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
+          <circle cx="188" cy="105" r="5" fill="var(--a-bar3)"/><rect x="200" y="101" width="90" height="8" rx="4" fill="var(--a-line)"/>
+          <text x="166" y="29" class="svg-tag">eval at</text><text x="248" y="69" class="svg-tag">eval at</text>
+        </svg>
+      </article>
+
+      <article class="card bento-c reveal">
+        <div class="tile tile-violet">{{i.route}}</div>
+        <h3>{{t.ft.f3.title}}</h3>
+        <p>{{t.ft.f3.text}}</p>
+        <ul class="path-chips" aria-label="{{t.ft.f3.examples}}">
+          <li><code>C:\Users\me\app (copy)\a.js:3:9</code></li>
+          <li><code>http://localhost:8080/app.js?v=3:10:5</code></li>
+          <li><code>webpack:///./src/index.ts:7:1</code></li>
+          <li><code>blob:https://x.dev/9f1c:1:40</code></li>
+          <li><code>node:internal/timers:581:17</code></li>
+          <li><code>wasm://wasm/0019bd3a:wasm-function[12]:0x4f2</code></li>
+        </ul>
+      </article>
+
+      <article class="card bento-d reveal" v-data="{ d: { out: 'spidermonkey' } }">
+        <div class="tile tile-sky">{{i.refresh}}</div>
+        <h3>{{t.ft.f4.title}}</h3>
+        <p>{{t.ft.f4.text}}</p>
+        <div class="seg seg-sm" role="radiogroup" aria-label="{{t.pg.printAs}}">
+          <div class="seg-track">
+            <button type="button" v-for="r in printers" :key="r.id" role="radio" :aria-checked="d.out === r.id ? 'true' : 'false'" :tabindex="d.out === r.id ? 0 : -1" @click="d.out = r.id" @keydown="radioKey($event)">{ r.label }</button>
+          </div>
+        </div>
+        <pre class="code-pre mini-pre"><code v-html="demoFormat(d.out)"></code></pre>
+      </article>
+
+      <article class="card bento-e reveal">
+        <div class="tile tile-amber">{{i.map}}</div>
+        <h3>{{t.ft.f5.title}}</h3>
+        <p>{{t.ft.f5.text}}</p>
+        <svg class="mini-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+          <rect x="6" y="20" width="128" height="80" rx="12" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
+          <text x="20" y="44" class="svg-file">bundle.min.js</text>
+          <rect x="20" y="56" width="96" height="6" rx="3" fill="var(--a-line)"/><rect x="20" y="68" width="70" height="6" rx="3" fill="var(--a-line)"/><rect x="20" y="80" width="84" height="6" rx="3" fill="var(--a-beak1)" opacity=".8"/>
+          <path d="M120 84 C 170 84, 160 40, 200 40" fill="none" stroke="url(#tg-bar)" stroke-width="2.5" stroke-dasharray="5 5" class="flow"/>
+          <rect x="186" y="20" width="128" height="80" rx="12" fill="url(#tg-card)" stroke="var(--a-stroke)"/>
+          <text x="200" y="44" class="svg-file">src/app.ts</text>
+          <rect x="200" y="56" width="60" height="6" rx="3" fill="var(--a-line)"/><rect x="200" y="68" width="96" height="6" rx="3" fill="var(--a-bar1)"/><rect x="200" y="80" width="74" height="6" rx="3" fill="var(--a-line)"/>
+          <g transform="translate(286 4)"><path d="M12 0 C 19 0, 24 5, 24 12 C 24 20, 12 30, 12 30 C 12 30, 0 20, 0 12 C 0 5, 5 0, 12 0 Z" fill="var(--a-beak1)"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></g>
+        </svg>
+      </article>
+
+      <article class="card bento-f reveal">
+        <div class="tile tile-green">{{i.gauge}}</div>
+        <h3>{{t.ft.f6.title}}</h3>
+        <p>{{t.ft.f6.text}}</p>
+        <div class="size-meter" aria-hidden="true">
+          <span class="big-num"><span data-count="4.6" data-decimals="1">4.6</span><small>kB</small></span>
+          <span class="muted">gzip, {{t.ft.f6.everything}}</span>
+          <div class="meter"><i style="--w:38%"></i></div>
+          <span class="meter-row"><span>0 deps</span><span>ESM + CJS</span><span>.d.ts</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section band-a" id="quick-start" aria-labelledby="qs-title">
+  <div class="container qs-grid">
+    <header class="section-head left reveal">
+      <p class="eyebrow">{{i.code}}{{t.qs.eyebrow}}</p>
+      <h2 id="qs-title">{{t.qs.title}}</h2>
+      <p class="section-lead">{{t.qs.lead}}</p>
+      <ul class="check-list">
+        <li>{{i.circle-check}}<span>{{t.qs.p1}}</span></li>
+        <li>{{i.circle-check}}<span>{{t.qs.p2}}</span></li>
+        <li>{{i.circle-check}}<span>{{t.qs.p3}}</span></li>
+      </ul>
+    </header>
+    <div class="win code-win reveal" v-data="{ q: { tab: 0 } }">
+      <div class="win-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="win-tabs" role="tablist" aria-label="{{t.qs.examples}}">
+{{x.codeTabs}}
+        </div>
+      </div>
+{{x.codePanels}}
+    </div>
+  </div>
+</section>
+
+<section class="section band-c" id="benchmarks" aria-labelledby="bn-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{{i.activity}}{{t.bn.eyebrow}}</p>
+      <h2 id="bn-title">{{t.bn.title}}</h2>
+      <p class="section-lead">{{t.bn.lead}}</p>
+    </header>
+    <div class="stat-row reveal">
+      <div class="stat"><span class="big-num"><span data-count="4.0" data-decimals="1">4.0</span><small>x</small></span><span>{{t.bn.stat1}}</span></div>
+      <div class="stat"><span class="big-num"><span data-count="100" data-decimals="0">100</span><small>%</small></span><span>{{t.bn.stat2}}</span></div>
+      <div class="stat"><span class="big-num"><span data-count="4.4" data-decimals="1">4.4</span><small>x</small></span><span>{{t.bn.stat3}}</span></div>
+    </div>
+    <div class="bench-grid">
+      <div class="card bench-card reveal">
+        <h3>{{i.zap}}{{t.bn.speedTitle}}</h3>
+        <p class="muted small">{{t.bn.speedNote}}</p>
+{{x.speedBars}}
+      </div>
+      <div class="card bench-card reveal">
+        <h3>{{i.circle-check}}{{t.bn.accTitle}}</h3>
+        <p class="muted small">{{t.bn.accNote}}</p>
+{{x.accBars}}
+        <h3 class="mt">{{i.map}}{{t.bn.mapTitle}}</h3>
+{{x.mapBars}}
+      </div>
+    </div>
+
+    <div class="compare-wrap reveal">
+      <h3 class="compare-title">{{t.bn.compareTitle}}</h3>
+      <div class="table-scroll scroll" tabindex="0" role="region" aria-label="{{t.bn.compareTitle}}">
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="sr-only">{{t.bn.feature}}</span></th><th scope="col" class="hl"><span class="th-brand"><img src="{{base}}favicon.svg" alt="" width="18" height="18">stacktern</span></th><th scope="col">error-stack-parser 2.1.4</th><th scope="col">stacktrace-parser 0.1.11</th></tr></thead>
+          <tbody>
+{{x.compareRows}}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">{{t.bn.compareNote}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-a" id="support" aria-labelledby="sp-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{{i.cpu}}{{t.sp.eyebrow}}</p>
+      <h2 id="sp-title">{{t.sp.title}}</h2>
+    </header>
+    <div class="support-grid">
+      <div class="card reveal">
+        <div class="tile tile-green">{{i.package}}</div>
+        <h3>{{t.sp.sizeTitle}}</h3>
+        <p>{{t.sp.sizeText}}</p>
+{{x.sizeTable}}
+      </div>
+      <div class="card reveal">
+        <div class="tile tile-sky">{{i.cpu}}</div>
+        <h3>{{t.sp.compatTitle}}</h3>
+        <ul class="compat">
+          <li>{{i.circle-check}}<span><b>Node 18, 20, 22, 24</b>{{t.sp.node}}</span></li>
+          <li>{{i.circle-check}}<span><b>Bun</b>{{t.sp.bun}}</span></li>
+          <li>{{i.circle-check}}<span><b>Deno</b>{{t.sp.deno}}</span></li>
+          <li>{{i.circle-check}}<span><b>{{t.sp.browsersName}}</b>{{t.sp.browsers}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-b" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <header class="section-head left reveal">
+      <p class="eyebrow">{{i.search}}{{t.faq.eyebrow}}</p>
+      <h2 id="faq-title">{{t.faq.title}}</h2>
+      <p class="section-lead">{{t.faq.lead}}</p>
+    </header>
+    <div class="accordion reveal" v-data="{ a: { open: 0 } }">
+{{x.faq}}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-inner">
+    <div class="cta-copy reveal">
+      <h2 id="cta-title">{{t.cta.title}}</h2>
+      <p>{{t.cta.text}}</p>
+      <div class="cta-row">
+        <a class="btn btn-light btn-lg" href="#playground">{{i.play}}{{t.hero.cta1}}</a>
+        <a class="btn btn-outline-light btn-lg" href="https://www.npmjs.com/package/stacktern">{{i.package}}npm</a>
+      </div>
+    </div>
+    <div class="cta-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 300" focusable="false">
+        <circle cx="300" cy="80" r="110" fill="url(#tg-glow)"/>
+        <g class="stack-cards">
+          <rect x="70" y="200" width="300" height="44" rx="14" fill="#ffffff" opacity=".14"/>
+          <rect x="90" y="170" width="270" height="44" rx="14" fill="#ffffff" opacity=".2"/>
+          <rect x="110" y="140" width="240" height="44" rx="14" fill="#ffffff" opacity=".9"/>
+          <circle cx="134" cy="162" r="7" fill="#ff7a59"/><rect x="150" y="156" width="120" height="10" rx="5" fill="#0b1726" opacity=".7"/><rect x="280" y="156" width="46" height="10" rx="5" fill="#2ec4b6"/>
+        </g>
+        <use href="#tern" x="120" y="12" width="230" height="134" class="cta-tern"/>
+        <use href="#fish" x="330" y="66" width="44" height="21"/>
+        <g fill="#ffffff" opacity=".8"><circle cx="40" cy="60" r="3"/><circle cx="390" cy="230" r="2.5"/><path d="M60 140 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{{home}}"><img src="{{base}}favicon.svg" alt="" width="30" height="30"><span>stacktern</span></a>
+      <p class="muted">{{t.footer.tagline}}</p>
+      <div class="install small-install"><span class="install-prompt" aria-hidden="true">$</span><code>npm i stacktern</code></div>
+    </div>
+    <nav aria-label="{{t.footer.project}}">
+      <h3>{{t.footer.project}}</h3>
+      <ul>
+        <li><a href="https://github.com/kwy404/stacktern">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/stacktern">npm</a></li>
+        <li><a href="https://github.com/kwy404/stacktern/blob/main/CHANGELOG.md">{{t.footer.changelog}}</a></li>
+        <li><a href="https://github.com/kwy404/stacktern/issues">{{t.footer.issues}}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="{{t.footer.docs}}">
+      <h3>{{t.footer.docs}}</h3>
+      <ul>
+        <li><a href="{{x.readme}}#api">API</a></li>
+        <li><a href="{{x.readme}}#behavior-notes-and-references">{{t.footer.behavior}}</a></li>
+        <li><a href="https://github.com/kwy404/stacktern/blob/main/CONTRIBUTING.md">{{t.footer.contributing}}</a></li>
+        <li><a href="https://github.com/kwy404/stacktern/blob/main/SECURITY.md">{{t.footer.security}}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="{{t.ui.language}}">
+      <h3>{{t.ui.language}}</h3>
+      <ul>
+{{x.footerLangs}}
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>{{t.footer.built}} <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> {{t.footer.and}} <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</p>
+    <p>{{t.footer.mit}} <a href="https://github.com/kwy404">Alexandre Kohler</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
