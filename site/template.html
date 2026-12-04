@@ -41,6 +41,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
 <style>
 {{x.css}}
+
+/* Keep browsers with forced dark modes (Opera GX, Chromium auto dark) from repainting the chosen theme. */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: only dark; } }
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
 </style>
 <script type="application/ld+json">{{x.jsonld}}</script>
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.core.min.js" defer></script>

@@ -923,6 +923,12 @@ img { max-width: 100%; }
 #playground > .container { z-index: 1; }
 .frames .fn { min-width: 150px; }
 
+
+/* Keep browsers with forced dark modes (Opera GX, Chromium auto dark) from repainting the chosen theme. */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: only dark; } }
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"stacktern","description":"Node、Chrome、Firefox、Safari、Deno、Bunのerror.stackを型付きフレームに変換。asyncやevalのフレーム、ソースマップに対応し、依存関係はゼロです。","url":"https://kwy404.github.io/stacktern/ja/","codeRepository":"https://github.com/kwy404/stacktern","programmingLanguage":"JavaScript","runtimePlatform":["Node.js","Bun","Deno","Browsers"],"license":"https://opensource.org/licenses/MIT","version":"0.1.0","inLanguage":"ja","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"Node で動かしながら Safari のスタックを解析できますか?","acceptedAnswer":{"@type":"Answer","text":"はい。形式はテキストから判別しており、コードが動いているランタイムには依存しません。"}},{"@type":"Question","name":"eval のフレームで fileName が \u003canonymous> になるのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"V8 がそう出力し、CallSite API もそう報告するためです。eval が呼び出された場所は evalOrigin に入っています。"}},{"@type":"Question","name":"error.cause や AggregateError も読み取りますか?","acceptedAnswer":{"@type":"Answer","text":"いいえ、一度に解析するのは 1 つのスタックだけです。必要なエラーごとに parse を呼び出してください。"}},{"@type":"Question","name":"V8 の CallSite API を直接使わないのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"CallSite API は V8 にしかなく、同じプロセスで作られたエラーにしか使えず、スタックが整形される前にフックを登録しておく必要があります。stacktern は、すでに手元にあるテキストをそのまま扱えます。"}},{"@type":"Question","name":"解釈できない行はどうなりますか?","acceptedAnswer":{"@type":"Answer","text":"スキップされます。メッセージ行、空行、説明文がフレームになることはなく、parse は変わった入力でも例外を投げません。"}},{"@type":"Question","name":"信頼できない入力でも安全ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。走査は線形時間で、ネストの深さには上限があり、バックトラックで極端に遅くなる正規表現も使っていません。SECURITY.md をご覧ください。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"stacktern","item":"https://kwy404.github.io/stacktern/"},{"@type":"ListItem","position":2,"name":"日本語","item":"https://kwy404.github.io/stacktern/ja/"}]}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.core.min.js" defer></script>
