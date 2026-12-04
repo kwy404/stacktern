@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/stacktern"><img src="https://img.shields.io/npm/v/stacktern?color=2ec4b6&label=npm" alt="versão no npm"></a>
   <a href="https://bundlephobia.com/package/stacktern"><img src="https://img.shields.io/bundlephobia/minzip/stacktern?color=2ec4b6&label=min%2Bgzip" alt="tamanho do bundle"></a>
   <a href="https://github.com/kwy404/stacktern/actions/workflows/ci.yml"><img src="https://github.com/kwy404/stacktern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/stacktern?color=ff7a59" alt="licença MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff7a59" alt="licença MIT"></a>
 </p>
 
 **stacktern** transforma strings de `error.stack` em frames estruturados. Ele lê o formato do V8 (Node, Chrome, Deno, Edge e Bun, que imprime linhas no estilo V8), do SpiderMonkey (Firefox) e do JavaScriptCore (Safari), incluindo frames assíncronos, cadeias de eval e `new Function`, construtores, frames nativos, WebAssembly, caminhos do Windows e UNC, URLs `file://`, `node:`, `webpack://`, `blob:` e `data:`, portas e query strings, além de nomes de função ou caminhos que contêm parênteses e espaços. Ele também imprime os frames de volta no estilo de qualquer engine e os mapeia por source maps (versão 3, incluindo index maps). Sem dependências, 4.6 kB min+gzip para tudo, 2.3 kB se você importar só o `parse`.
