@@ -1,0 +1,68 @@
+{
+  "name": "stacktern",
+  "version": "0.1.0",
+  "description": "Parse any JavaScript stack trace (V8, JavaScriptCore, SpiderMonkey) into structured frames, print them back, and map them through source maps. Zero dependencies.",
+  "keywords": [
+    "stack-trace",
+    "stacktrace",
+    "error-stack",
+    "stack-parser",
+    "error",
+    "v8",
+    "firefox",
+    "safari",
+    "callsite",
+    "source-map",
+    "debugging"
+  ],
+  "homepage": "https://kwy404.github.io/stacktern/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwy404/stacktern.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kwy404/stacktern/issues"
+  },
+  "license": "MIT",
+  "author": "Alexandre Kohler (https://github.com/kwy404)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.js test/*.test.cjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** test/*.test.js",
+    "bench": "node bench/bench.mjs",
+    "size": "node scripts/size.mjs",
+    "capture": "node scripts/capture-fixtures.mjs",
+    "site": "node scripts/build-site.mjs",
+    "serve": "node scripts/serve.mjs",
+    "prepublishOnly": "npm run build && npm test",
+    "og": "node scripts/og-png.mjs"
+  }
+}
